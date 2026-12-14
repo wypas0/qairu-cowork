@@ -328,6 +328,11 @@ describe("/meeting", () => {
     };
     expect(markup.inline_keyboard.length).toBeGreaterThan(1);
     expect(markup.inline_keyboard[0][0].callback_data).toBe("mtg:slot:0");
+    // На кнопке — время самой встречи (не дольше длительности группы), а не всё окно.
+    const [, a1, b1, a2, b2] = /(\d{1,2}):(\d{2})\s*[–—-]\s*(\d{1,2}):(\d{2})/.exec(markup.inline_keyboard[0][0].text)!.map(Number);
+    const repoB = await import("@/db/repo");
+    const minSlot = (await repoB.getChat(GROUP_ID))!.minSlotMin;
+    expect(a2 * 60 + b2 - (a1 * 60 + b1)).toBeLessThanOrEqual(minSlot >= 15 && minSlot <= 720 ? minSlot : 60);
     expect(markup.inline_keyboard.at(-1)![0].callback_data).toBe("mtg:manual");
     timePromptId = lastSentMessageId();
   });
@@ -345,6 +350,7 @@ describe("/meeting", () => {
     const body = String(call.payload.text);
     expect(body).toContain("Библиотека, 3 этаж");
     expect(body).toContain("Разбор задач по матанализу");
+    expect(body).not.toMatch(/^(?:🎯|📍) —$/m);
     expect(body).toContain(`tg://user?id=${AMIR.id}`);
 
     const markup = call.payload.reply_markup as {

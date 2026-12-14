@@ -139,6 +139,7 @@ export function MeetingForm({
           type="text"
           maxLength={200}
           placeholder={labels.whenPh}
+          required
           value={picked ? picked.text : typed}
           onChange={(event) => {
             const text = event.target.value;

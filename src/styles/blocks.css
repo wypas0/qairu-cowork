@@ -481,6 +481,12 @@
 .howto[open] .howto-icon {
   rotate: 90deg;
 }
+.dated-more svg {
+  transition: rotate var(--dur-base) var(--ease);
+}
+.dated-more[aria-expanded="true"] svg {
+  rotate: 90deg;
+}
 .howto-steps {
   display: grid;
   gap: 4px;

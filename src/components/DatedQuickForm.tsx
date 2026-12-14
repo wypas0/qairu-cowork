@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 
 import { DatedTimeFields } from "./DatedTimeFields";
+import { IconChevronRight } from "./icons";
 import { useThumb } from "./motion";
 
 export type DatedQuickLabels = {
@@ -117,8 +118,15 @@ export function DatedQuickForm({
         <button className="btn" type="submit" disabled={!date}>
           {labels.add}
         </button>
-        <button className="btn btn-sm btn-quiet" type="button" onClick={() => setDetails(!details)}>
+        {/* Шеврон — видно, что это раскрывает поля, а не подпись к кнопке. */}
+        <button
+          className="btn btn-sm btn-quiet dated-more"
+          type="button"
+          aria-expanded={details}
+          onClick={() => setDetails(!details)}
+        >
           {details ? labels.less : labels.more}
+          <IconChevronRight size={14} />
         </button>
       </div>
     </form>

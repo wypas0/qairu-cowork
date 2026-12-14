@@ -73,6 +73,19 @@ beforeAll(async () => {
 });
 
 describe("время встречи с сайта (Р14)", () => {
+  it("без времени встреча не создаётся и никому не рассылается", async () => {
+    const { createMeetingAction } = await import("@/app/g/[slug]/actions");
+    const repo = await import("@/db/repo");
+    const before = (await repo.chatMeetings(CHAT)).length;
+    const form = new FormData();
+    form.set("place", "");
+    form.set("goal", "");
+    form.set("when", "   ");
+    const to = await redirectOf(() => createMeetingAction(SLUG, form));
+    expect(to).toBe(`/g/${SLUG}?err=no_when`);
+    expect((await repo.chatMeetings(CHAT)).length).toBe(before);
+  });
+
   it("время из выбора на карте сохраняется точным", async () => {
     const meeting = await create("2026-12-01T15:30|90");
     expect(meeting.whenStart?.toISOString()).toBe("2026-12-01T10:30:00.000Z");

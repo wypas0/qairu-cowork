@@ -110,6 +110,8 @@ export async function createMeetingAction(slug: string, formData: FormData): Pro
   const place = String(formData.get("place") ?? "").trim();
   const goal = String(formData.get("goal") ?? "").trim();
   const when = String(formData.get("when") ?? "").trim();
+  // Без времени приглашение бесполезно, а рассылается всей группе.
+  if (!when) back(slug, { err: "no_when" });
 
   let whenStart: Date | null = null;
   let durationMin: number | null = null;

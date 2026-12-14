@@ -23,7 +23,7 @@ import { lastEnded } from "@/core/attendance";
 import { chatTz, formatDM, todayIn, utcToZonedWall } from "@/core/timeutils";
 import * as repo from "@/db/repo";
 import { ROLE_ADMIN, displayName, telegramName } from "@/db/schema";
-import { LANG_NAMES, translator } from "@/i18n";
+import { LANG_NAMES, tn, translator } from "@/i18n";
 import { type AdminSource, adminSources } from "@/lib/admin";
 import { pageUser } from "@/lib/gate";
 import {
@@ -59,6 +59,7 @@ export const dynamic = "force-dynamic";
 
 const ERRORS: Record<string, string> = {
   not_admin: "w_err_not_admin",
+  no_when: "w_err_no_when",
   throttled: "w_err_throttled",
   nobody_to_remind: "w_err_nobody",
   cannot_demote: "w_err_cannot_demote",
@@ -246,7 +247,10 @@ export default async function GroupPage({
             query.saved === "semester"
               ? t("w_semester_started")
               : sent
-                ? t(sentKey(Number(sent[1]), Number(sent[2])), { tg: sent[1], site: sent[2] })
+                ? t(sentKey(Number(sent[1]), Number(sent[2])), {
+                    tg: tn(lang, "w_people", Number(sent[1])),
+                    site: tn(lang, "w_people", Number(sent[2])),
+                  })
                 : savedSettings
                   ? t("w_saved_settings")
                 : query.saved === "summary"

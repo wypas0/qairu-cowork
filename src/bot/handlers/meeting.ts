@@ -160,8 +160,11 @@ async function timeKeyboard(
   const slots = topSlots(result, 5);
   if (slots.length === 0) return { options: [], markup: null };
 
+  // На кнопке — время самой встречи (начало окна + длительность группы), а не
+  // всё окно: «08:00–22:00» читалось как «встреча на весь день».
+  const usual = normalizeDuration(chat.minSlotMin, 60);
   const options: TimeOption[] = slots.map((slot) => ({
-    label: `${formatDay(draft.lang, slot.day)} · ${fmtInterval(slot.interval)}`,
+    label: `${formatDay(draft.lang, slot.day)} · ${fmtInterval([slot.interval[0], slot.interval[0] + Math.min(usual, slot.interval[1] - slot.interval[0])])}`,
     date: slot.day,
     start: slot.interval[0],
     end: slot.interval[1],
@@ -316,18 +319,12 @@ async function finishMeeting(draft: MeetingDraft, goal: string): Promise<void> {
     ? draft.whenEndMin - draft.whenStartMin
     : usual;
   const durationMin = whenStart ? Math.min(usual, windowMin) : null;
-  // В карточке и напоминаниях — время самой встречи, а не всего окна
-  // («08:00–09:00», а не «08:00–22:00»).
-  const whenText =
-    durationMin !== null && draft.whenDate && draft.whenStartMin !== undefined
-      ? `${formatDay(draft.lang, draft.whenDate)} · ${fmtInterval([draft.whenStartMin, draft.whenStartMin + durationMin])}`
-      : (draft.when ?? "");
 
   const meeting = await repo.createMeeting({
     chatId: draft.chatId,
     initiatorId: draft.userId,
     place: draft.place ?? "",
-    whenText,
+    whenText: draft.when ?? "",
     goal,
     invitees: draft.invitees,
     whenStart,
@@ -381,7 +378,9 @@ export async function renderCard(
     };
   }
 
-  let text = t(lang, pair ? "meeting_card_pair" : "meeting_card", { place, when, goal, invitees: mentionList(ordered) });
+  // Пустые цель и место — без строк «🎯 —» и «📍 —»: приглашение не выглядит недозаполненным.
+  let text = t(lang, pair ? "meeting_card_pair" : "meeting_card", { place, when, goal, invitees: mentionList(ordered) })
+    .replace(/^(?:🎯|📍) —\n/gm, "");
 
   const buckets: Record<string, User[]> = { yes: [], maybe: [], no: [], change: [] };
   const comments: string[] = [];

@@ -66,7 +66,7 @@ export default async function AccountPage({
             <tbody>
               <tr>
                 <th scope="row">{t("w_acct_login")}</th>
-                <td className="mono">{credentials?.login ?? "—"}</td>
+                <td className={credentials ? "mono" : undefined}>{credentials?.login ?? t("w_acct_password_unset")}</td>
               </tr>
               <tr>
                 <th scope="row">{t("w_acct_tg_login")}</th>
