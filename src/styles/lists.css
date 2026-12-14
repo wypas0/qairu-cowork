@@ -430,10 +430,6 @@
   font-size: 13px;
   font-weight: 600;
 }
-.start-step.done .start-mark {
-  background: color-mix(in srgb, var(--success) 16%, transparent);
-  color: var(--success);
-}
 .start-text {
   flex: 1;
   min-width: 0;
@@ -444,10 +440,6 @@
 }
 .start-text p {
   margin: 2px 0 0;
-}
-.start-step.done .start-text b {
-  color: var(--muted);
-  font-weight: 500;
 }
 /* На узком экране кнопка шага уходит под его текст, а не сжимает его в столбик. */
 @media (max-width: 560px) {

@@ -21,6 +21,7 @@ export type MeetingFormLabels = {
   goalPh: string;
   when: string;
   whenHint: string;
+  whenPh: string;
   create: string;
   cancel: string;
   repeat: string;
@@ -137,6 +138,7 @@ export function MeetingForm({
           id="when-text"
           type="text"
           maxLength={200}
+          placeholder={labels.whenPh}
           value={picked ? picked.text : typed}
           onChange={(event) => {
             const text = event.target.value;

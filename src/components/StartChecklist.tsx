@@ -2,7 +2,6 @@ import Link from "next/link";
 
 import { translator } from "@/i18n";
 import { CopyButton } from "./CopyButton";
-import { IconCheck } from "./icons";
 
 /**
  * Три шага, после которых группой можно пользоваться.
@@ -10,6 +9,9 @@ import { IconCheck } from "./icons";
  * Пустая группа выглядит одинаково с рабочей: та же карта, те же вкладки, — и
  * новый человек не понимает, почему ничего не показывается. Чеклист называет
  * недостающее вслух и исчезает целиком, как только всё сделано.
+ *
+ * Показываются только несделанные шаги: «Готово» на шаге, который сделала
+ * группа до тебя (позвала людей, назначила встречу), новичка путало.
  */
 export function StartChecklist({
   slug,
@@ -55,22 +57,23 @@ export function StartChecklist({
     },
   ];
 
-  if (steps.every((step) => step.done)) return null;
+  const todo = steps.filter((step) => !step.done);
+  if (todo.length === 0) return null;
 
   return (
     <section className="card">
       <h2>{t("w_start_title")}</h2>
       <ol className="start-list">
-        {steps.map((step, index) => (
-          <li className={`start-step${step.done ? " done" : ""}`} key={step.key}>
+        {todo.map((step, index) => (
+          <li className="start-step" key={step.key}>
             <span className="start-mark" aria-hidden="true">
-              {step.done ? <IconCheck size={14} /> : index + 1}
+              {index + 1}
             </span>
             <div className="start-text">
               <b>{step.title}</b>
-              <p className="small muted">{step.done ? t("w_start_done") : step.hint}</p>
+              <p className="small muted">{step.hint}</p>
             </div>
-            {!step.done && step.action}
+            {step.action}
           </li>
         ))}
       </ol>

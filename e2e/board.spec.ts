@@ -176,6 +176,16 @@ test.describe("моё расписание", () => {
     await expect(page.locator('td.cell[data-key="2:480"]')).not.toHaveClass(/soft/);
     await expect(page.locator(".savestate")).toContainText("Сохранено");
   });
+
+  test("разовая занятость: день не выбран заранее — случайное «Добавить» ничего не занимает", async ({ page }) => {
+    await page.goto(`${group()}/me`);
+    const form = page.locator("form.dated-quick");
+    const add = form.getByRole("button", { name: "Добавить занятость" });
+    await expect(form.getByRole("radio", { checked: true })).toHaveCount(0);
+    await expect(add).toBeDisabled();
+    await form.getByRole("radio", { name: "Завтра" }).click();
+    await expect(add).toBeEnabled();
+  });
 });
 
 test.describe("телефон", () => {

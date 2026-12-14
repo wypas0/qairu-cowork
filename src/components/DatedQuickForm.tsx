@@ -26,6 +26,9 @@ export type DatedQuickLabels = {
 /**
  * Разовая занятость в два нажатия: «Завтра» → «Добавить».
  *
+ * День заранее не выбран: иначе одно случайное нажатие «Добавить» занимало
+ * завтрашний день целиком. Кнопка оживает, когда день выбран.
+ *
  * Чаще всего человек занят один день целиком — отработка, поездка, экзамен, —
  * поэтому по умолчанию так и есть. Время, несколько дней подряд и подпись
  * спрятаны под «Подробнее»: они нужны реже, а раньше стояли в форме всегда и
@@ -42,10 +45,10 @@ export function DatedQuickForm({
   tomorrow: string;
   labels: DatedQuickLabels;
 }) {
-  const [day, setDay] = useState<"today" | "tomorrow" | "other">("tomorrow");
+  const [day, setDay] = useState<"today" | "tomorrow" | "other" | null>(null);
   const [other, setOther] = useState("");
   const [details, setDetails] = useState(false);
-  const date = day === "today" ? today : day === "tomorrow" ? tomorrow : other;
+  const date = day === "today" ? today : day === "tomorrow" ? tomorrow : day === "other" ? other : "";
   const days = useRef<HTMLDivElement>(null);
   useThumb(days, day);
 

@@ -246,7 +246,7 @@ export default async function GroupPage({
             query.saved === "semester"
               ? t("w_semester_started")
               : sent
-                ? t("w_sent", { tg: sent[1], site: sent[2] })
+                ? t(sentKey(Number(sent[1]), Number(sent[2])), { tg: sent[1], site: sent[2] })
                 : savedSettings
                   ? t("w_saved_settings")
                 : query.saved === "summary"
@@ -410,6 +410,7 @@ export default async function GroupPage({
                       goalPh: t("w_goal_ph"),
                       when: t("w_when"),
                       whenHint: t("w_when_hint"),
+                      whenPh: t("w_when_ph"),
                       create: t("w_create_meeting"),
                       cancel: t("w_cancel"),
                       repeat: t("w_repeat"),
@@ -909,4 +910,11 @@ export default async function GroupPage({
       </AppShell>
     </>
   );
+}
+
+/** Какой тост показать после рассылки: «на сайте» объясняется, только если такие есть. */
+function sentKey(tg: number, site: number) {
+  if (tg === 0 && site === 0) return "w_sent_none";
+  if (site === 0) return "w_sent_tg";
+  return tg === 0 ? "w_sent_site" : "w_sent_both";
 }

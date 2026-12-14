@@ -5,6 +5,7 @@ import { ConfirmSubmit } from "@/components/ConfirmSubmit";
 import { DatedQuickForm } from "@/components/DatedQuickForm";
 import { ExtensionHint } from "@/components/ExtensionHint";
 import { HowToHint } from "@/components/HowToHint";
+import { IconArrowDown } from "@/components/icons";
 import { FlashToast } from "@/components/FlashToast";
 import { ScrollToAnchor } from "@/components/ScrollToAnchor";
 import { ScheduleEditor } from "@/components/ScheduleEditor";
@@ -123,9 +124,11 @@ export default async function MySchedulePage({
                 </span>
               )}
               <a className="btn btn-sm btn-quiet" href="#dated">
+                <IconArrowDown size={16} />
                 {t("w_dated")}
               </a>
               <a className="btn btn-sm btn-quiet" href="#calendar">
+                <IconArrowDown size={16} />
                 {t("w_cal_sub_title")}
               </a>
             </nav>

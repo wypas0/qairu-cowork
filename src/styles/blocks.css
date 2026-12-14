@@ -222,8 +222,12 @@
     flex-wrap: nowrap;
     overflow-x: auto;
     margin-right: -16px;
-    padding-right: 16px;
+    padding-right: 28px;
     scrollbar-width: none;
+    /* Правый край тает: видно, что ряд продолжается. Отступ шире тающей
+       полосы — долистанная до конца последняя кнопка видна целиком. */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   }
   .templates::-webkit-scrollbar {
     display: none;

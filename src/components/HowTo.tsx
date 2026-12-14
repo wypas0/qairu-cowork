@@ -48,7 +48,12 @@ export function HowTo({
         remember(id, next);
       }}
     >
-      <summary className="howto-head">
+      <summary
+        className="howto-head"
+        // Кука пишется сразу по нажатию: событие toggle приходит отдельной
+        // задачей, и перезагрузка сразу после нажатия его теряла.
+        onClick={(event) => remember(id, !(event.currentTarget.parentElement as HTMLDetailsElement).open)}
+      >
         <IconHelp size={15} />
         <span>{title}</span>
         <IconChevronRight size={14} className="howto-icon" />
