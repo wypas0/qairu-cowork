@@ -316,12 +316,18 @@ async function finishMeeting(draft: MeetingDraft, goal: string): Promise<void> {
     ? draft.whenEndMin - draft.whenStartMin
     : usual;
   const durationMin = whenStart ? Math.min(usual, windowMin) : null;
+  // В карточке и напоминаниях — время самой встречи, а не всего окна
+  // («08:00–09:00», а не «08:00–22:00»).
+  const whenText =
+    durationMin !== null && draft.whenDate && draft.whenStartMin !== undefined
+      ? `${formatDay(draft.lang, draft.whenDate)} · ${fmtInterval([draft.whenStartMin, draft.whenStartMin + durationMin])}`
+      : (draft.when ?? "");
 
   const meeting = await repo.createMeeting({
     chatId: draft.chatId,
     initiatorId: draft.userId,
     place: draft.place ?? "",
-    whenText: draft.when ?? "",
+    whenText,
     goal,
     invitees: draft.invitees,
     whenStart,

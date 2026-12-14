@@ -44,7 +44,8 @@ export async function POST(request: NextRequest) {
     userId,
     username: tgUser.username ?? null,
     fullName: fullName || String(userId),
-    lang: normalizeLang(tgUser.language_code),
+    // Только для новой записи: язык, выбранный в /lang, вход не затирает.
+    initialLang: normalizeLang(tgUser.language_code),
   });
 
   // В этом браузере был вошедший аккаунт с сайта — это тот же человек:

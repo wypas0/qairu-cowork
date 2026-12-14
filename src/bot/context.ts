@@ -76,6 +76,7 @@ export async function syncUser(user: TgUser, exec?: repo.Exec): Promise<User> {
       username: user.username ?? null,
       fullName: [user.first_name, user.last_name].filter(Boolean).join(" ") || user.first_name || "",
       lang: null,
+      initialLang: normalizeLang(user.language_code),
     },
     exec,
   );

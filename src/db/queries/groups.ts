@@ -10,9 +10,13 @@ import { type Exec, ex } from "./base";
 // Пользователи и чаты
 // --------------------------------------------------------------------------
 
-/** Создать или обновить пользователя. Username обновляем всегда — он меняется. */
+/**
+ * Создать или обновить пользователя. Username обновляем всегда — он меняется.
+ * `lang` перезаписывает язык; `initialLang` — язык только для новой записи
+ * (из Telegram), чтобы не затирать выбранный потом в /lang.
+ */
 export async function upsertUser(
-  args: { userId: number; username?: string | null; fullName?: string; lang?: string | null },
+  args: { userId: number; username?: string | null; fullName?: string; lang?: string | null; initialLang?: string },
   exec?: Exec,
 ): Promise<User> {
   const set: Record<string, unknown> = { username: args.username ?? null };
@@ -25,7 +29,7 @@ export async function upsertUser(
       userId: args.userId,
       username: args.username ?? null,
       fullName: args.fullName ?? "",
-      lang: args.lang ?? "ru",
+      lang: args.lang ?? args.initialLang ?? "ru",
     })
     .onConflictDoUpdate({ target: users.userId, set })
     .returning();
