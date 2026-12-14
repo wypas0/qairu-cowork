@@ -179,7 +179,7 @@ describe("«Перенести из кампуса»", () => {
     expect(supportsOpenTab("0.10.0")).toBe(true);
     expect(supportsOpenTab(LATEST_EXTENSION)).toBe(true);
     expect(olderVersion(INTENT_EXTENSION, OPEN_TAB_EXTENSION)).toBe(true);
-    expect(olderVersion(OPEN_TAB_EXTENSION, LATEST_EXTENSION)).toBe(false);
+    expect(olderVersion(LATEST_EXTENSION, OPEN_TAB_EXTENSION)).toBe(false);
   });
 
   it("медленный фон ждём дольше, но не дольше, чем браузер помнит нажатие (5 с)", () => {

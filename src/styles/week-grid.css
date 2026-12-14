@@ -143,7 +143,8 @@ table.week td.cell.past {
   background: var(--danger);
 }
 /* Протяжка мышью: выбранные клетки обведены цветом действия. */
-table.week.dragging {
+table.week.dragging,
+body:has(table.week.dragging) {
   user-select: none;
   -webkit-user-select: none;
 }
@@ -161,6 +162,12 @@ table.week.spotting td.cell.spot-off {
   align-items: center;
   gap: 4px 8px;
   margin: 8px 0 0;
+}
+/* При table-layout: fixed ширину колонки задаёт первая строка — шапка дней,
+   поэтому 64 px нужны и её пустой клетке, иначе «08:00» упиралось в клетку. */
+table.week.periods th.timecol {
+  width: 64px;
+  min-width: 64px;
 }
 table.week.periods td.timecol.period {
   width: 64px;
@@ -255,6 +262,7 @@ table.week.periods tr.pause-row .cell-meeting {
   }
   table.week th.timecol,
   table.week td.timecol,
+  table.week.periods th.timecol,
   table.week.periods td.timecol.period {
     width: 50px;
     min-width: 50px;
@@ -339,9 +347,10 @@ table.week.editor td.cell {
   display: none;
 }
 .editor-days .daychip {
-  flex: 1 0 auto;
+  flex: 1 1 0;
+  min-width: 0;
   justify-content: center;
-  padding: 0 10px;
+  padding: 0 4px;
 }
 table.week.editor.day {
   min-width: 0;

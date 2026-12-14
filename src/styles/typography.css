@@ -177,6 +177,25 @@ html.deco-fonts .display-caps {
     margin-top: 4px;
   }
 }
+/* Под лидом — тихая строка переходов: текст первой кнопки встаёт по левому
+   краю заголовка, кнопки без обводки, как ссылки. */
+.page-head-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 2px;
+  margin: 10px 0 0 -14px;
+}
+.page-head-links > .small {
+  padding: 0 14px;
+}
+/* На телефоне три пункта не влезают в строку: дата — отдельной строкой,
+   переходы — рядом под ней, а не лесенкой. */
+@media (max-width: 560px) {
+  .page-head-links > .small {
+    flex-basis: 100%;
+  }
+}
 /* Справа от заголовка — короткая сводка и одно действие. */
 .page-head-side {
   display: flex;

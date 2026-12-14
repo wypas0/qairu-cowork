@@ -382,6 +382,12 @@ export function HeatMap({
       <div className="card-head">
         <h2>{labels.heatTitle}</h2>
         <div className="weeknav">
+          {/* «Эта неделя» — слева от стрелок: появляясь, она не сдвигает их из-под курсора. */}
+          {week > 0 && (
+            <button type="button" className="btn btn-sm" onClick={() => onWeek(0)}>
+              {labels.weekThis}
+            </button>
+          )}
           <button
             type="button"
             className="btn btn-sm btn-quiet"
@@ -403,11 +409,6 @@ export function HeatMap({
           >
             <IconChevronRight size={18} />
           </button>
-          {week > 0 && (
-            <button type="button" className="btn btn-sm" onClick={() => onWeek(0)}>
-              {labels.weekThis}
-            </button>
-          )}
         </div>
       </div>
       <p className="small muted heat-desktop">{labels.heatHint}</p>

@@ -44,7 +44,7 @@ const LATE_EXTENSION = `
     if (data.source !== "qairu-cowork" || data.type !== "campus-ping") return;
     window.__pings += 1;
     if (window.__installed)
-      window.postMessage({ source: "qairu-schedule-ext", type: "campus-present", version: "0.4.1", change: null }, location.origin);
+      window.postMessage({ source: "qairu-schedule-ext", type: "campus-present", version: "0.4.2", change: null }, location.origin);
   });
 `;
 
@@ -98,13 +98,13 @@ test.describe("расширение кампуса", () => {
   });
 
   test("/extension: гайд по разделам и живая проверка", async ({ page }) => {
-    await page.addInitScript(fakeExtension("0.4.1"));
+    await page.addInitScript(fakeExtension("0.4.2"));
     await page.goto("/extension");
     await expect(page.getByRole("heading", { name: "Расширение для кампуса", level: 1 })).toBeVisible();
     for (const title of ["Установка", "Как пользоваться", "Обновление", "Если что-то не так", "Приватность"]) {
       await expect(page.getByRole("heading", { name: title, level: 2 })).toBeVisible();
     }
-    await expect(page.getByRole("status").filter({ hasText: "Установлено, версия 0.4.1" })).toBeVisible();
+    await expect(page.getByRole("status").filter({ hasText: "Установлено, версия 0.4.2" })).toBeVisible();
     await expect(page.getByRole("link", { name: /Скачать, версия/ })).toHaveAttribute("download", "QairuCowork-extension.zip");
     await expect(page.locator(".ext-copy code")).toHaveText("chrome://extensions");
   });
@@ -148,7 +148,7 @@ test.describe("расширение кампуса", () => {
   });
 
   test("0.4.1: кампус открывает расширение — сайт не создаёт вкладку и шлёт open: true", async ({ page, context }) => {
-    await page.addInitScript(fakeExtension("0.4.1", "opened"));
+    await page.addInitScript(fakeExtension("0.4.2", "opened"));
     await stubCampus(context);
     const pages = countPages(context);
     await page.goto(`/g/${state().slug}/me`);
@@ -167,7 +167,7 @@ test.describe("расширение кампуса", () => {
     page,
     context,
   }) => {
-    await page.addInitScript(fakeExtension("0.4.1"));
+    await page.addInitScript(fakeExtension("0.4.2"));
     await stubCampus(context);
     const pages = countPages(context);
     await page.goto(`/g/${state().slug}/me`);
@@ -187,7 +187,7 @@ test.describe("расширение кампуса", () => {
   });
 
   test("0.4.1 с медленным фоном: после «campus-intent-opening» сайт ждёт, второй вкладки нет", async ({ page, context }) => {
-    await page.addInitScript(fakeExtension("0.4.1", "slow"));
+    await page.addInitScript(fakeExtension("0.4.2", "slow"));
     await stubCampus(context);
     const pages = countPages(context);
     await page.goto(`/g/${state().slug}/me`);
@@ -201,7 +201,7 @@ test.describe("расширение кампуса", () => {
     page,
     context,
   }) => {
-    await page.addInitScript(fakeExtension("0.4.1", "stuck"));
+    await page.addInitScript(fakeExtension("0.4.2", "stuck"));
     await stubCampus(context);
     const pages = countPages(context);
     await page.goto(`/g/${state().slug}/me`);
@@ -216,7 +216,7 @@ test.describe("расширение кампуса", () => {
   });
 
   test("0.4.1 ответило opened: false: кампус открывается сайтом сразу", async ({ page, context }) => {
-    await page.addInitScript(fakeExtension("0.4.1", "refused"));
+    await page.addInitScript(fakeExtension("0.4.2", "refused"));
     await stubCampus(context);
     await page.goto(`/g/${state().slug}/me`);
     const [campus] = await Promise.all([
@@ -250,7 +250,7 @@ test.describe("расширение кампуса", () => {
 
   test("пустое расписание, 0.4.1: «из кампуса» не создаёт вкладку, сетка открывается", async ({ page, context }) => {
     await signInEmpty(context);
-    await page.addInitScript(fakeExtension("0.4.1", "opened"));
+    await page.addInitScript(fakeExtension("0.4.2", "opened"));
     await stubCampus(context);
     const pages = countPages(context);
     await page.goto(`/g/${state().slug}/me`);
@@ -272,10 +272,10 @@ test.describe("расширение кампуса", () => {
     await expect(status).toContainText("не найдено");
     // Расширение внедрилось в открытую вкладку и само сообщило о себе.
     await page.evaluate(() =>
-      window.postMessage({ source: "qairu-schedule-ext", type: "campus-present", version: "0.4.1", change: null }, location.origin),
+      window.postMessage({ source: "qairu-schedule-ext", type: "campus-present", version: "0.4.2", change: null }, location.origin),
     );
     await expect(status).toHaveAttribute("data-state", "present");
-    await expect(status).toContainText("Установлено, версия 0.4.1");
+    await expect(status).toContainText("Установлено, версия 0.4.2");
   });
 
   test("/extension: расширение не прислало campus-present само — страница переспрашивает и находит его", async ({ page }) => {
@@ -289,7 +289,7 @@ test.describe("расширение кампуса", () => {
     // ping повторяется раз в ~3 с, пока расширения нет.
     await expect(status).toHaveAttribute("data-state", "present", { timeout: 8000 });
     expect(await pings()).toBeGreaterThan(before);
-    await expect(status).toContainText("Установлено, версия 0.4.1");
+    await expect(status).toContainText("Установлено, версия 0.4.2");
   });
 
   test("«Моё расписание»: расширение появилось позже — «поставь» сменяется на «Перенести из кампуса» без перезагрузки", async ({
@@ -302,7 +302,7 @@ test.describe("расширение кампуса", () => {
     const campusRow = page.locator('[data-choose="campus"]');
     await expect(campusRow).toHaveAttribute("href", "/extension");
     await page.evaluate(() =>
-      window.postMessage({ source: "qairu-schedule-ext", type: "campus-present", version: "0.4.1", change: null }, location.origin),
+      window.postMessage({ source: "qairu-schedule-ext", type: "campus-present", version: "0.4.2", change: null }, location.origin),
     );
     await expect(campusRow).toHaveAttribute("href", "https://campus.qairu.edu.kz/ru/schedule");
     await expect(campusRow).toHaveAttribute("target", "qairu-campus");

@@ -115,20 +115,20 @@ export default async function MySchedulePage({
             <p className="small muted" style={{ margin: "8px 0 0" }}>
               {t("w_me_shared")}
             </p>
-          </div>
-          {/* Страница длинная: справа — когда обновлялось и переходы к разделам ниже сетки. */}
-          <div className="page-head-side">
-            {updatedAt && (
-              <span className="small muted">
-                {t("w_me_updated", { date: formatDM(utcToZonedWall(updatedAt, chatTz(chat)).day) })}
-              </span>
-            )}
-            <a className="btn btn-sm btn-quiet" href="#dated">
-              {t("w_dated")}
-            </a>
-            <a className="btn btn-sm btn-quiet" href="#calendar">
-              {t("w_cal_sub_title")}
-            </a>
+            {/* Страница длинная: под лидом — когда обновлялось и переходы к разделам ниже сетки. */}
+            <nav className="page-head-links" aria-label={t("w_me_title")}>
+              {updatedAt && (
+                <span className="small muted">
+                  {t("w_me_updated", { date: formatDM(utcToZonedWall(updatedAt, chatTz(chat)).day) })}
+                </span>
+              )}
+              <a className="btn btn-sm btn-quiet" href="#dated">
+                {t("w_dated")}
+              </a>
+              <a className="btn btn-sm btn-quiet" href="#calendar">
+                {t("w_cal_sub_title")}
+              </a>
+            </nav>
           </div>
         </header>
         <HowToHint id="schedule" lang={lang} />

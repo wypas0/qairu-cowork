@@ -128,6 +128,11 @@
   background: var(--ink);
   color: var(--ink-text);
 }
+@media (pointer: coarse) {
+  .pp-theme button {
+    height: 44px;
+  }
+}
 
 /* --- Telegram в экране аккаунта --- */
 .pp-static {

@@ -279,6 +279,11 @@
   padding: 32px 24px;
   text-align: center;
 }
+/* В карточке рамка уже есть — пунктир внутри неё был бы рамкой в рамке. */
+.card .empty {
+  border: 0;
+  padding: 24px 8px;
+}
 .empty h3 {
   margin: 0;
   font-size: 17px;

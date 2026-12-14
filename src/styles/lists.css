@@ -68,6 +68,22 @@
   padding: 16px;
   margin-bottom: 12px;
 }
+/* Внутри карточки раздела встречи — строки списка с тонкой линией между ними,
+   а не рамка в рамке. */
+.card .meeting {
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding: 20px 0;
+  margin: 0;
+}
+.card > h2 + .meeting {
+  border-top: 0;
+  padding-top: 4px;
+}
+.card .meeting:last-child {
+  padding-bottom: 4px;
+}
 .meeting.cancelled {
   opacity: 0.55;
 }
@@ -87,7 +103,12 @@
 }
 /* Ответы — пилюли выбора рядом с кнопками действий: та же высота. */
 .votes .daychip {
-  height: 44px;
+  height: 36px;
+}
+@media (pointer: coarse) {
+  .votes .daychip {
+    height: 44px;
+  }
 }
 
 .notice {

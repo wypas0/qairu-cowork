@@ -170,6 +170,13 @@
   opacity: 0.6;
   transition: color 150ms var(--ease), opacity 150ms var(--ease);
 }
+@media (pointer: coarse) {
+  .pp-leave,
+  .pp-close {
+    width: 44px;
+    height: 44px;
+  }
+}
 .pp-groups li:hover .pp-leave,
 .pp-leave:focus-visible {
   opacity: 1;

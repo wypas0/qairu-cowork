@@ -131,7 +131,7 @@ export function readExtensionReport(data: unknown): ExtensionReport | null {
  * расширение само не обновляется, поэтому сайт сравнивает её с присланной
  * расширением и предлагает обновиться. Менять вместе с архивом.
  */
-export const LATEST_EXTENSION = "0.4.1";
+export const LATEST_EXTENSION = "0.4.2";
 export const EXTENSION_ZIP = "/downloads/qairu-schedule-ext.zip";
 /**
  * Под этим именем архив сохраняется при скачивании. «Извлечь всё» в Windows

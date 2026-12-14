@@ -98,12 +98,26 @@
   cursor: pointer;
   color: var(--muted);
 }
+/* Строки-раскрывашки: цель нажатия от 24 px, на тач-экранах от 44. */
+summary.small {
+  padding-block: 3px;
+}
+@media (pointer: coarse) {
+  summary.small {
+    padding-block: 13px;
+  }
+}
 .past-meetings {
   margin-top: 16px;
 }
 .past-meetings > summary {
   cursor: pointer;
   padding: 8px 0;
+}
+@media (pointer: coarse) {
+  .past-meetings > summary {
+    padding-block: 13px;
+  }
 }
 .cell-popover-meeting {
   display: flex;

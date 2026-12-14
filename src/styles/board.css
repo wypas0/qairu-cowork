@@ -36,14 +36,17 @@
   font-size: 15px;
   font-weight: 600;
 }
-/* «Назначить» — главное действие строки: белая кнопка (ink в светлой теме). */
+/* «Назначить» у лучшего окна — главное действие: белая кнопка (ink в светлой
+   теме). У остальных — обводка: одно главное действие на карточку. */
 .best-item .btn {
   flex: none;
+}
+.best-item:first-child .btn {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--ink-text);
 }
-.best-item .btn:hover {
+.best-item:first-child .btn:hover {
   background: transparent;
   color: var(--text);
 }
@@ -96,6 +99,11 @@
 .weeknav .btn-quiet {
   width: 32px;
   padding: 0;
+}
+@media (pointer: coarse) {
+  .weeknav .btn-quiet {
+    width: 44px;
+  }
 }
 .weeknav > .small {
   min-width: 108px;
