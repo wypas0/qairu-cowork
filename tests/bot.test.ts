@@ -232,6 +232,8 @@ describe("личка: расписание переехало на сайт", ()
     await handleUpdate(text(PRIVATE_AMIR, AMIR, "Ср 10:00-11:00 Физика"));
     const call = stub.last("sendMessage")!;
     expect(String(call.payload.text)).toContain("на сайте");
+    // Новичок не знает «как было раньше» — без «теперь».
+    expect(String(call.payload.text)).not.toContain("теперь");
     const markup = call.payload.reply_markup as { inline_keyboard: { web_app?: { url: string } }[][] };
     expect(markup.inline_keyboard[0][0].web_app?.url).toMatch(/^https:\/\/qairu\.example\//);
 
@@ -256,10 +258,11 @@ describe("личка: расписание переехало на сайт", ()
     expect(answer.payload.show_alert).toBe(true);
   });
 
-  it("/help в личке — про уведомления и три команды", async () => {
+  it("/help в личке — про уведомления и команды лички, включая /friends", async () => {
     await handleUpdate(text(PRIVATE_AMIR, AMIR, "/help"));
     const body = stub.lastText();
     expect(body).toContain("Присылаю уведомления");
+    expect(body).toContain("/friends");
     expect(body).not.toContain("/schedule");
   });
 });
