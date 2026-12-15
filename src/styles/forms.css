@@ -8,7 +8,7 @@ label,
   line-height: 18px;
   font-weight: 500;
   color: var(--muted);
-  margin: 0 0 6px;
+  margin: 0 0 8px;
 }
 input[type="text"],
 input[type="number"],
@@ -20,10 +20,10 @@ select,
 textarea {
   width: 100%;
   min-height: 48px;
-  padding: 11px 14px;
+  padding: 12px;
   background: var(--field);
   color: var(--text);
-  /* Обводка поля — не ниже 3:1 к фону: у qairuhub 30%, этого мало. */
+  /* Обводка поля — не ниже 3:1 к фону. */
   border: 1px solid var(--field-line);
   border-radius: var(--r-input);
   font: inherit;
@@ -147,70 +147,83 @@ input[type="range"] {
   cursor: default;
 }
 
-/* --- кнопки: радиус 8, обводка; пилюли — только у выбора (дни, ответы) --- */
+/* --- кнопки ---
+   При наведении кнопку снизу заливает другой цвет (::before): вторичную —
+   чернила, главную — --cta-sweep. Только там, где есть мышь: на тач-экране
+   наведение залипает после нажатия. Нажатие — кнопка чуть поддаётся. */
 .btn {
+  --sweep: var(--ink);
+  --sweep-text: var(--ink-text);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   height: 44px;
-  padding: 0 18px;
-  border-radius: var(--r-md);
-  border: 1px solid var(--btn-line);
-  background: transparent;
+  padding: 0 20px;
+  border-radius: var(--r-btn);
+  border: 1px solid transparent;
+  background: var(--seg-fill);
   color: var(--text);
   font: inherit;
   font-weight: 500;
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 400ms var(--ease), border-color 400ms var(--ease),
-    color 400ms var(--ease), transform 150ms var(--ease);
+  transition:
+    color var(--dur-base) var(--ease),
+    background-color var(--dur-base) var(--ease),
+    transform var(--dur-fast) var(--ease);
 }
-.btn:hover {
-  background: var(--hover);
-  border-color: var(--ink);
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--sweep);
+  translate: 0 102%;
+  transition: translate var(--dur-slow) var(--ease);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .btn:not([disabled]):hover {
+    color: var(--sweep-text);
+  }
+  .btn:not([disabled]):hover::before {
+    translate: 0 0;
+  }
 }
 .btn:active {
   transform: scale(0.97);
-  transition-duration: 75ms;
 }
-/* Главное действие — белое (ink в светлой теме); при наведении заливка
-   уходит и остаётся обводка — как у qairuhub. */
+/* Главное действие — одно на блок. */
 .btn-primary {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--ink-text);
-}
-.btn-primary:hover {
-  background: transparent;
-  border-color: var(--ink);
-  color: var(--text);
+  --sweep: var(--cta-sweep);
+  --sweep-text: var(--cta-sweep-text);
+  background: var(--cta);
+  color: var(--cta-text);
 }
 .btn-quiet {
+  --sweep: var(--hover);
+  --sweep-text: var(--text);
   background: transparent;
-  border-color: transparent;
-}
-.btn-quiet:hover {
-  background: var(--hover);
-  border-color: transparent;
 }
 .btn-danger {
+  --sweep: var(--danger);
+  --sweep-text: var(--sheet);
   color: var(--danger);
-}
-.btn-danger:hover {
-  background: color-mix(in srgb, var(--danger) 10%, transparent);
-  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
 }
 .btn-sm {
   height: 36px;
-  padding: 0 14px;
+  padding: 0 16px;
   font-size: 13px;
-  line-height: 18px;
+  line-height: 20px;
 }
 .btn-lg {
   height: 48px;
-  padding: 0 22px;
+  padding: 0 24px;
 }
 /* На тач-экранах цель нажатия не меньше 44px. */
 @media (pointer: coarse) {
@@ -227,7 +240,8 @@ input[type="range"] {
   transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn {
+  .btn,
+  .btn::before {
     transition: none;
   }
 }

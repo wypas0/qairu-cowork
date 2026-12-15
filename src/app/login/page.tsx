@@ -35,8 +35,8 @@ export default async function LoginPage({
     <>
       <Topbar lang={lang} />
       <main className="wrap">
-        <div className="card" style={{ maxWidth: 440, margin: "32px auto" }}>
-          <h1 style={{ fontSize: 22 }}>{t("w_login_title")}</h1>
+        <div className="card solo">
+          <h1>{t("w_login_title")}</h1>
 
           {user && (
             <div className="notice" role="status">

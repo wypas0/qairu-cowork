@@ -7,7 +7,7 @@
 }
 table.week {
   border-collapse: separate;
-  border-spacing: 3px;
+  border-spacing: 4px;
   width: 100%;
   min-width: 560px;
 }
@@ -15,10 +15,11 @@ table.week th {
   font-size: 13px;
   line-height: 18px;
   font-weight: 500;
-  color: var(--text);
-  padding: 4px 2px 8px;
+  color: var(--muted);
+  padding: 4px 4px 8px;
   text-align: center;
   white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease);
 }
 table.week th .small {
   font-weight: 400;
@@ -41,7 +42,8 @@ table.week td.cell {
   background: var(--heat-5);
   cursor: pointer;
   position: relative;
-  transition: background-color 150ms var(--ease);
+  /* Пересчёт идёт волной от угла карты: --d — номер диагонали (HeatMap). */
+  transition: background-color var(--dur-wave) var(--ease) calc(var(--d, 0) * 14ms);
 }
 .h0 {
   background: var(--heat-0) !important;
@@ -108,12 +110,11 @@ table.week th.today {
 }
 table.week th.today .small {
   display: inline-block;
-  margin-top: 2px;
-  padding: 0 6px;
-  border-radius: var(--r-full);
+  padding: 0 8px;
+  border-radius: var(--r-sm);
   background: var(--accent);
   color: var(--accent-text);
-  font-weight: 600;
+  font-weight: 500;
 }
 /* Прошедшее время приглушено: назначать на него встречу поздно. */
 table.week td.cell.past {
@@ -164,14 +165,15 @@ table.week.spotting td.cell.spot-off {
   margin: 8px 0 0;
 }
 /* При table-layout: fixed ширину колонки задаёт первая строка — шапка дней,
-   поэтому 64 px нужны и её пустой клетке, иначе «08:00» упиралось в клетку. */
+   поэтому одинаковая ширина нужна и её пустой клетке, иначе время упиралось в
+   клетку. 72 px: двузначный номер пары (10–13) и время «08:00» без слипания. */
 table.week.periods th.timecol {
-  width: 64px;
-  min-width: 64px;
+  width: 72px;
+  min-width: 72px;
 }
 table.week.periods td.timecol.period {
-  width: 64px;
-  min-width: 64px;
+  width: 72px;
+  min-width: 72px;
   text-align: left;
   vertical-align: middle;
   padding: 0 8px 0 2px;
@@ -180,14 +182,18 @@ table.week.periods td.timecol.period {
 .period-line {
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  gap: 8px;
 }
+/* Номер — колонкой 16 px, цифры прижаты вправо: «1» и «10» не сдвигают время. */
 .period-n {
-  min-width: 12px;
-  font-size: 12px;
+  flex: none;
+  min-width: 16px;
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 11px;
   line-height: 16px;
-  font-weight: 700;
-  color: var(--text);
+  font-weight: 500;
+  color: var(--muted);
 }
 .period-start {
   font-size: 12px;
@@ -198,7 +204,7 @@ table.week.periods td.timecol.period {
 }
 .period-end {
   display: block;
-  padding-left: 18px;
+  padding-left: 24px; /* под временем: номер 16 + зазор 6 */
   font-size: 11px;
   line-height: 14px;
   color: var(--muted);
@@ -209,8 +215,8 @@ table.week tr.break-row td {
   color: var(--muted);
   font-size: 12px;
   line-height: 16px;
-  padding: 4px 10px;
-  border-radius: var(--r-full);
+  padding: 4px 12px;
+  border-radius: var(--r-sm);
   text-align: left;
 }
 /* Длинный перерыв на карте группы — тонкая сплошная полоса через всю неделю.
@@ -227,8 +233,8 @@ table.week td.pause-strip {
   color: var(--muted);
   font-size: 11px;
   line-height: 14px;
-  padding: 0 10px;
-  border-radius: var(--r-full);
+  padding: 0 12px;
+  border-radius: 4px;
   text-align: left;
   cursor: pointer;
 }
@@ -281,6 +287,10 @@ table.week.periods tr.pause-row .cell-meeting {
   .period-start {
     font-size: 11px;
   }
+  .period-n {
+    min-width: 0;
+    text-align: left;
+  }
   .period-end {
     padding-left: 0;
     font-size: 10px;
@@ -297,10 +307,9 @@ table.week.periods tr.pause-row .cell-meeting {
   }
   table.week thead th {
     position: sticky;
-    /* Под шапкой сайта: 12 + 44 (кнопка профиля) + 12 + 1 (линия). */
-    top: calc(69px + var(--safe-top));
+    /* Под шапкой сайта: 12 + 44 (кнопка профиля) + 12. */
+    top: calc(68px + var(--safe-top));
     z-index: 2;
-    /* Цвет стекла карточки, а не чёрный блок поверх неё. */
     background: var(--sticky);
   }
   /* «21.09» в колонке шириной ~40px слипалось с соседней датой. */
@@ -339,7 +348,7 @@ table.week.editor td.cell {
 }
 .editor-days {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -357,7 +366,7 @@ table.week.editor.day {
 }
 table.week.editor.day td.cell {
   height: 48px;
-  padding: 0 14px;
+  padding: 0 16px;
   text-align: left;
 }
 .cell-state {
@@ -390,8 +399,7 @@ table.week.editor td.cell.soft {
   display: inline-flex;
   gap: 4px;
   margin: 4px 0 12px;
-  padding: 3px;
-  border: 1px solid var(--card-line);
+  padding: 4px;
   border-radius: var(--r-lg);
   background: var(--seg-fill);
 }
@@ -400,7 +408,7 @@ table.week.editor td.cell.soft {
   align-items: center;
   gap: 8px;
   height: 40px;
-  padding: 0 14px;
+  padding: 0 16px;
   border: 0;
   border-radius: var(--r-md);
   background: transparent;
@@ -476,10 +484,10 @@ table.week td.cell.meeting {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  padding: 4px 6px;
+  padding: 4px 8px;
   font-size: 11px;
   line-height: 1.2;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--meeting-text);
   text-align: left;
   word-break: break-word;
@@ -521,8 +529,8 @@ table.week td.cell.meeting {
 .legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-left: 6px;
+  gap: 8px;
+  margin-left: 8px;
 }
 .legend i.swatch-soft {
   position: relative;
@@ -558,7 +566,7 @@ table.week td.cell.meeting {
 .cell-popover-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(10, 22, 40, 0.4);
+  background: var(--scrim);
   z-index: 70;
   display: flex;
   align-items: center;
@@ -567,7 +575,6 @@ table.week td.cell.meeting {
 }
 .cell-popover {
   background: var(--popover);
-  border: 1px solid var(--border);
   border-radius: var(--r-3xl);
   box-shadow: var(--shadow-float);
   width: min(92vw, 340px);
@@ -578,7 +585,7 @@ table.week td.cell.meeting {
 }
 .cell-popover-meeting {
   margin: 0 0 4px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--meeting);
 }
 
@@ -588,8 +595,8 @@ table.week td.cell.meeting {
   z-index: 60;
   transform: translate(-50%, calc(-100% - 8px));
   max-width: min(300px, calc(100vw - 32px));
-  padding: 10px 12px;
-  border-radius: var(--r-xl);
+  padding: 12px;
+  border-radius: var(--r-lg);
   background: var(--ink);
   color: var(--ink-text);
   box-shadow: var(--shadow-float);
@@ -601,13 +608,13 @@ table.week td.cell.meeting {
   transform: translate(-50%, 8px);
 }
 .cell-tooltip-head {
-  font-weight: 600;
+  font-weight: 500;
   margin-bottom: 4px;
 }
 /* Таблица «Свободны | Заняты» в подсказке и в окне клетки. */
 .who-table {
   width: 100%;
-  margin: 6px 0 4px;
+  margin: 8px 0 4px;
   border-collapse: separate;
   border-spacing: 0 4px;
   table-layout: fixed;
@@ -615,16 +622,17 @@ table.week td.cell.meeting {
   line-height: 18px;
 }
 .who-table th {
-  padding: 0 6px 2px 0;
+  padding: 0 8px 2px 0;
   text-align: left;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
 }
 .who-table td {
-  padding: 0 6px 0 0;
+  padding: 0 8px 0 0;
   vertical-align: top;
 }
 .who-count {
+  font-family: var(--mono);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   opacity: 0.7;
@@ -632,8 +640,8 @@ table.week td.cell.meeting {
 .who-pill {
   display: inline-block;
   max-width: 100%;
-  padding: 1px 8px;
-  border-radius: var(--r-full);
+  padding: 0 8px;
+  border-radius: 4px;
   font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -664,4 +672,38 @@ table.week td.cell.meeting {
 }
 .cell-tooltip {
   min-width: 220px;
+}
+
+/* --- карта откликается на мышь ---
+   Клетка под курсором вспыхивает сразу, а гаснет медленно: за мышью тянется
+   след. Заодно загораются подписи её дня и пары — видно, что под курсором. */
+@media (hover: hover) {
+  table.week td.cell::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--trail, #ffffff);
+    opacity: 0;
+    transition: opacity var(--dur-trail) var(--ease);
+    pointer-events: none;
+  }
+  table.week td.cell:hover::after {
+    opacity: 0.4;
+    transition-duration: 0ms;
+  }
+  table.week.editor td.cell {
+    --trail: var(--slot-busy);
+  }
+  table.week tr:has(> td.cell:hover) .period-n,
+  table.week tr:has(> td.cell:hover) .period-end,
+  table.week:has(tr:not(.pause-row) > td.cell:nth-child(2):hover) thead th:nth-child(2),
+  table.week:has(tr:not(.pause-row) > td.cell:nth-child(3):hover) thead th:nth-child(3),
+  table.week:has(tr:not(.pause-row) > td.cell:nth-child(4):hover) thead th:nth-child(4),
+  table.week:has(tr:not(.pause-row) > td.cell:nth-child(5):hover) thead th:nth-child(5),
+  table.week:has(tr:not(.pause-row) > td.cell:nth-child(6):hover) thead th:nth-child(6),
+  table.week:has(tr:not(.pause-row) > td.cell:nth-child(7):hover) thead th:nth-child(7),
+  table.week:has(tr:not(.pause-row) > td.cell:nth-child(8):hover) thead th:nth-child(8) {
+    color: var(--text);
+  }
 }

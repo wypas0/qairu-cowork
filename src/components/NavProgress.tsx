@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
+
+/** Дольше самого длинного входа страницы (motion.css, landing.css): потом он отыгран. */
+const ENTRANCE_MS = 1300;
 
 /**
  * Тонкая полоска загрузки вверху экрана при переходе между страницами.
@@ -17,6 +20,18 @@ export function NavProgress() {
   const search = useSearchParams();
   const [state, setState] = useState<"idle" | "loading" | "done">("idle");
   const safety = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Вход страницы (motion.css) играет один раз на адрес. Действие на сервере
+  // возвращает ту же страницу и пересоздаёт её разметку — без отметки
+  // заголовок выезжал бы заново после каждого ответа на встречу.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    delete root.dataset.entered;
+    const timer = setTimeout(() => {
+      root.dataset.entered = "";
+    }, ENTRANCE_MS);
+    return () => clearTimeout(timer);
+  }, [pathname]);
 
   // Начало — нажатие на внутреннюю ссылку, ведущую на другую страницу.
   useEffect(() => {

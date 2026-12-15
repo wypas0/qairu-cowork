@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Inter, Oswald } from "next/font/google";
+import { JetBrains_Mono, Onest } from "next/font/google";
 import { cookies, headers } from "next/headers";
 import { Suspense } from "react";
 
-import { DecoFonts } from "@/components/DecoFonts";
 import { NavProgress } from "@/components/NavProgress";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TelegramAuth } from "@/components/TelegramAuth";
@@ -14,32 +13,20 @@ import { siteUrl } from "@/lib/config";
 import { THEME_COOKIE, normalizeTheme } from "@/lib/theme";
 import "./globals.css";
 
-/* Единственный шрифт сайта. Кириллица подключена явно: без неё Inter
-   отдаёт русские буквы системному шрифту, и заголовки едут по ширине. */
-const inter = Inter({
+/* Шрифт сайта. Кириллица подключена явно: без неё русские буквы ушли бы
+   системному шрифту, и заголовки поехали бы по ширине. Казахские буквы
+   (cyrillic-ext) есть в том же @font-face и грузятся, когда встретятся. */
+const onest = Onest({
   subsets: ["latin", "cyrillic"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-onest",
 });
 
-/* Шрифты витрины: сжатый капс (Oswald 600 — кириллическая пара Anton у
-   qairuhub) и Caveat для одного акцентного слова. Объявлены здесь, а не на
-   странице: так их @font-face едут в общем CSS, без второго блокирующего
-   файла. Без предзагрузки, а применяются после load (DecoFonts): файлы
-   качаются только там, где шрифт виден, и не мешают первой отрисовке. */
-const display = Oswald({
-  weight: "600",
-  subsets: ["latin", "cyrillic"],
+/* Время и числа в сетке. Заранее нужны только цифры — латинский набор. */
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
   display: "swap",
-  preload: false,
-  variable: "--font-display",
-});
-const script = Caveat({
-  weight: "600",
-  subsets: ["latin", "cyrillic"],
-  display: "swap",
-  preload: false,
-  variable: "--font-script",
+  variable: "--font-mono",
 });
 
 /* Знак продукта — тот же, что в шапке (BrandMark), кобальтом. */
@@ -70,8 +57,8 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f5f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#03040c" },
+    { media: "(prefers-color-scheme: light)", color: "#dfe5e9" },
+    { media: "(prefers-color-scheme: dark)", color: "#08090a" },
   ],
 };
 
@@ -88,13 +75,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html
       lang={lang}
       data-theme={theme === "system" ? undefined : theme}
-      className={`${inter.variable} ${display.variable} ${script.variable}`}
+      className={`${onest.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <body>
         <TelegramAuth />
         <TelegramChrome />
-        <DecoFonts />
         {/* useSearchParams требует своей границы — она охватывает только полоску, не страницу. */}
         <Suspense fallback={null}>
           <NavProgress />

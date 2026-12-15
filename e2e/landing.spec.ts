@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 
-import { expect, running, test } from "./fixtures";
+import { expect, expectCalmAfterEntrance, running, test } from "./fixtures";
 
 /*
  * Лендинг «Неделя складывается» (docs/landing-2026-11-16/PLAN-OPUS.md).
@@ -8,15 +8,15 @@ import { expect, running, test } from "./fixtures";
  * создаём и ни во что не вступаем: дальше идёт консоль владельца, она
  * считает группы и участников засеянной базы.
  *
- * Курсор новой страницы стоит в (0, 0). Движение указателя — тоже действие
- * (небо витрины едет за ним), поэтому мышь ставим заранее, до загрузки, как
- * в замерах.
+ * Курсор новой страницы стоит в (0, 0). Наведение — тоже действие (клетка
+ * под мышью вспыхивает), поэтому мышь ставим заранее, до загрузки, на поле
+ * витрины, где нет клеток.
  */
 
 async function openAsGuest(page: Page, width = 1440, height = 900) {
   await page.context().clearCookies();
   await page.setViewportSize({ width, height });
-  await page.mouse.move(width / 2, height / 2);
+  await page.mouse.move(width / 2, 90);
   await page.goto("/", { waitUntil: "networkidle" });
 }
 
@@ -34,7 +34,9 @@ async function scrollStory(page: Page, progress: number) {
     const scene = box.firstElementChild as HTMLElement;
     const top = parseFloat(box.style.getPropertyValue("--story-top")) || 0;
     const start = box.getBoundingClientRect().top + window.scrollY - top;
-    window.scrollTo(0, Math.round(start + target * (box.offsetHeight - scene.offsetHeight)));
+    const y = start + target * (box.offsetHeight - scene.offsetHeight);
+    // Прокрутка — целые пиксели, а сцена стоит и на дробном: конец — с округлением вверх.
+    window.scrollTo(0, target === 1 ? Math.ceil(y) : Math.floor(y));
   }, progress);
 }
 
@@ -42,11 +44,11 @@ const storyP = (page: Page) => page.locator(".story").evaluate((box) => box.styl
 const meetOpacity = (page: Page) => page.locator(".story-meet").evaluate((meet) => getComputedStyle(meet).opacity);
 
 test.describe("лендинг: гость", () => {
-  test("при загрузке ничего не движется; заголовок страницы — про общее окно", async ({ page }) => {
+  test("при загрузке — только общий вход; заголовок страницы — про общее окно", async ({ page }) => {
     await openAsGuest(page);
     await expect(page).toHaveTitle("QairuCowork — общее окно для всей группы");
     await expect(page.locator(".demo-map")).toHaveAttribute("data-ring", "live");
-    expect(await running(page)).toEqual([]);
+    await expectCalmAfterEntrance(page);
     // Первый экран сразу с действием: обе кнопки витрины на месте.
     const hero = page.locator(".hero");
     await expect(hero.getByRole("link", { name: "Создать группу" })).toBeInViewport();
@@ -111,6 +113,15 @@ test.describe("лендинг: гость", () => {
     await expect(page.locator(".story-result")).toContainText("12:10–13:00");
   });
 
+  test("плитки ниже окна ждут прокрутки и появляются, когда до них докрутили", async ({ page }) => {
+    await openAsGuest(page);
+    const last = page.locator(".bento .tile").last();
+    await expect(last).toHaveAttribute("data-rise", "wait");
+    await last.scrollIntoViewIfNeeded();
+    await expect(last).toHaveAttribute("data-rise", "in");
+    await expect.poll(() => last.evaluate((node) => getComputedStyle(node).opacity)).toBe("1");
+  });
+
   test("«меньше движения»: сцена не липкая, сразу итог, нажатия без анимаций", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await openAsGuest(page);
@@ -118,6 +129,7 @@ test.describe("лендинг: гость", () => {
     expect(await scene.evaluate((node) => getComputedStyle(node).position)).toBe("static");
     expect(await meetOpacity(page)).toBe("1");
     await expect(page.locator(".story-cards")).toBeHidden();
+    await expect(page.locator("[data-rise]")).toHaveCount(0);
     // Сцена и манифест сразу в итоге: прогресс 1, хотя прокрутки не было.
     const progress = (selector: string) =>
       page.locator(selector).evaluate((node) => getComputedStyle(node).getPropertyValue("--p").trim());
@@ -171,9 +183,9 @@ test.describe("лендинг: гость", () => {
 
 test.describe("лендинг: вошедший", () => {
   test("блока «Старт» нет, «Твоя неделя» есть; кнопки витрины открывают окно и сайдбар", async ({ page }) => {
-    await page.mouse.move(700, 400);
+    await page.mouse.move(700, 60);
     await page.goto("/", { waitUntil: "networkidle" });
-    expect(await running(page)).toEqual([]);
+    await expectCalmAfterEntrance(page);
     await expect(page.locator(".start")).toHaveCount(0);
     await expect(page.locator(".your-week")).toBeVisible();
     await expect(page.locator(".your-week")).toContainText("Твоя неделя");

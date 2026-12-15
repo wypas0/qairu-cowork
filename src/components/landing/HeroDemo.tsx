@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { ALL_IDS, DEMO_PEOPLE, DEMO_PERIODS, bestWindow, freeCounts, freeOfAll, heatClass } from "@/core/landingDemo";
 import { initials } from "../friends/initials";
-import { calm, slideIn } from "../motion";
+import { slideIn } from "../motion";
 
 export type HeroDemoLabels = {
   /** Пн…Пт на языке страницы. */
@@ -29,12 +29,12 @@ export type HeroDemoLabels = {
 /**
  * Витрина лендинга (Л1): карта недели выдуманной группы, которой можно
  * пошевелить. Нажатие на человека — его больше не считаем: клетки
- * пересчитываются, кольцо лучшего окна переезжает, время в карточке
- * приходит снизу. Наведение и фокус на человеке гасят клетки, где он занят, —
+ * перекрашиваются волной, лаймовая плитка лучшего окна переезжает, время на
+ * ней перелистывается. Наведение и фокус на человеке гасят клетки, где он занят, —
  * как на настоящей карте группы.
  *
- * Разметка с сервера полная (все восемь включены), до гидратации кольцо
- * рисует сама клетка (`td.best`): после гидратации его сменяет отдельный
+ * Разметка с сервера полная (все восемь включены), до гидратации лаймом
+ * горит сама клетка (`td.best`): после гидратации её накрывает отдельный
  * слой — без сдвига. Тексты приходят готовыми с сервера: словари в браузер
  * не едут.
  */
@@ -42,10 +42,11 @@ export function HeroDemo({ labels }: { labels: HeroDemoLabels }) {
   const [active, setActive] = useState<ReadonlySet<number>>(ALL_IDS);
   const [spot, setSpot] = useState<number | null>(null);
   const [live, setLive] = useState("");
+  // Человек уже нажимал: до первого нажатия время на плитке не движется.
+  const [touched, setTouched] = useState(false);
   const mapRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLSpanElement>(null);
   const bestRef = useRef<HTMLDivElement>(null);
-  const touched = useRef(false);
 
   const counts = freeCounts(active);
   const best = bestWindow(active)!;
@@ -55,7 +56,7 @@ export function HeroDemo({ labels }: { labels: HeroDemoLabels }) {
   const bestKey = `${best.period}:${best.day}`;
   const spotted = spot === null ? null : DEMO_PEOPLE[spot];
 
-  // Кольцо лучшего окна — отдельный слой поверх таблицы: меряем клетку и
+  // Плитка лучшего окна — отдельный слой поверх таблицы: меряем клетку и
   // ставим слой через translate. Первый замер — без движения; переезд к
   // новой клетке — с переходом (data-ring="live"). Размер карты поменялся
   // сам (шрифт, поворот экрана) — встаёт на место без движения.
@@ -95,50 +96,15 @@ export function HeroDemo({ labels }: { labels: HeroDemoLabels }) {
 
   // Новое время приходит снизу — только после нажатия, не при загрузке.
   useEffect(() => {
-    if (touched.current) slideIn(bestRef.current, 0);
-  }, [bestKey]);
-
-  // Небо витрины чуть сдвигается за указателем (до 8 px) — только мышью на
-  // широком экране и не при «меньше движения». Пишем раз в кадр.
-  useEffect(() => {
-    const hero = mapRef.current?.closest<HTMLElement>(".hero");
-    if (!hero || calm()) return;
-    const wide = window.matchMedia("(hover: hover) and (min-width: 900px)");
-    let frame = 0;
-    let x = 0;
-    let y = 0;
-    const write = () => {
-      frame = 0;
-      hero.style.setProperty("--mx", `${x.toFixed(1)}px`);
-      hero.style.setProperty("--my", `${y.toFixed(1)}px`);
-    };
-    const move = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse" || !wide.matches) return;
-      const rect = hero.getBoundingClientRect();
-      x = ((event.clientX - rect.left) / rect.width - 0.5) * 16;
-      y = ((event.clientY - rect.top) / rect.height - 0.5) * 16;
-      if (!frame) frame = requestAnimationFrame(write);
-    };
-    const leave = () => {
-      x = 0;
-      y = 0;
-      if (!frame) frame = requestAnimationFrame(write);
-    };
-    hero.addEventListener("pointermove", move, { passive: true });
-    hero.addEventListener("pointerleave", leave);
-    return () => {
-      cancelAnimationFrame(frame);
-      hero.removeEventListener("pointermove", move);
-      hero.removeEventListener("pointerleave", leave);
-    };
-  }, []);
+    if (touched) slideIn(bestRef.current, 0);
+  }, [bestKey, touched]);
 
   function toggle(id: number) {
     if (active.has(id) && active.size === 1) return;
     const next = new Set(active);
     if (next.has(id)) next.delete(id);
     else next.add(id);
-    touched.current = true;
+    setTouched(true);
     setActive(next);
     const found = bestWindow(next)!;
     const time = `${DEMO_PERIODS[found.period].start}–${DEMO_PERIODS[found.period].end}`;
@@ -153,7 +119,7 @@ export function HeroDemo({ labels }: { labels: HeroDemoLabels }) {
   }
 
   return (
-    <div className="demo hero-demo">
+    <div className="hero-demo">
       <ul className="who-avatars demo-who" aria-label={labels.people}>
         {DEMO_PEOPLE.map((person) => {
           const on = active.has(person.id);
@@ -217,7 +183,11 @@ export function HeroDemo({ labels }: { labels: HeroDemoLabels }) {
                   const isBest = index === best.period && day === best.day;
                   const dim = spotted?.busy[index][day] ? " spot-off" : "";
                   return (
-                    <td className={`cell ${heatClass(count, active.size)}${isBest ? " best" : ""}${dim}`} key={day}>
+                    <td
+                      className={`cell ${heatClass(count, active.size)}${isBest ? " best" : ""}${dim}`}
+                      style={{ "--d": index + day } as React.CSSProperties}
+                      key={day}
+                    >
                       <span className="sr-only">{count}</span>
                     </td>
                   );
@@ -226,17 +196,30 @@ export function HeroDemo({ labels }: { labels: HeroDemoLabels }) {
             ))}
           </tbody>
         </table>
-        <span className="demo-ring" ref={ringRef} aria-hidden="true" />
+        <span className="demo-ring" ref={ringRef} aria-hidden="true">
+          <span className="demo-ring-time">
+            <span className={touched ? "roll" : undefined} key={bestKey}>
+              {period.start}–{period.end}
+            </span>
+          </span>
+          <span className="demo-ring-free">
+            {labels.days[best.day]} · {freeText}
+          </span>
+        </span>
       </div>
 
-      <div className="legend" aria-hidden="true">
-        <span>{labels.legendAll}</span>
-        {["h0", "h1", "h2", "h3", "h4", "h5"].map((cls) => (
-          <i key={cls} className={cls} />
-        ))}
-        <span>{labels.legendNone}</span>
+      <div className="demo-foot">
+        <p className="small muted demo-hint">{labels.hint}</p>
+        <div className="legend" aria-hidden="true">
+          <span>{labels.legendAll}</span>
+          <span className="legend-scale">
+            {["h0", "h1", "h2", "h3", "h4", "h5"].map((cls) => (
+              <i key={cls} className={cls} />
+            ))}
+          </span>
+          <span>{labels.legendNone}</span>
+        </div>
       </div>
-      <p className="small muted demo-hint">{labels.hint}</p>
       <p className="sr-only" aria-live="polite">
         {live}
       </p>

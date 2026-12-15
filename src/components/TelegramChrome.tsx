@@ -44,7 +44,7 @@ export function TelegramChrome() {
 
       function paintColors() {
         // Цвета читаем после смены data-theme — это токены текущей темы.
-        const header = themeColor("--surface");
+        const header = themeColor("--bg");
         const background = themeColor("--bg");
         try {
           if (header) app.setHeaderColor?.(header);

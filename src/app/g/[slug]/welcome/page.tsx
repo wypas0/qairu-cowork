@@ -30,9 +30,9 @@ export default async function WelcomePage({ params }: { params: Promise<{ slug: 
     <>
       <Topbar lang={chat.lang} />
       <main className="wrap">
-        <div className="card" style={{ maxWidth: 520, margin: "32px auto" }}>
+        <div className="card solo">
           <p className="eyebrow">{chat.title}</p>
-          <h1 className="type-title-2" style={{ marginTop: 4 }}>
+          <h1>
             {t("w_welcome_title")}
           </h1>
           <p className="small muted">{t("w_welcome_lead")}</p>

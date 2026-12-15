@@ -6,9 +6,13 @@ import { useEffect, useState } from "react";
 const PAIRS: { fg: string; bg: string; kind: "text" | "ui"; note: string }[] = [
   { fg: "--text", bg: "--bg", kind: "text", note: "основной текст" },
   { fg: "--muted", bg: "--bg", kind: "text", note: "вторичный текст" },
+  { fg: "--text", bg: "--sheet", kind: "text", note: "текст на листе" },
+  { fg: "--muted", bg: "--sheet", kind: "text", note: "вторичный на листе" },
   { fg: "--text", bg: "--card", kind: "text", note: "текст на карточке" },
   { fg: "--muted", bg: "--card", kind: "text", note: "вторичный на карточке" },
-  { fg: "--ink-text", bg: "--ink", kind: "text", note: "главная кнопка" },
+  { fg: "--ink-text", bg: "--ink", kind: "text", note: "выбранная вкладка" },
+  { fg: "--cta-text", bg: "--cta", kind: "text", note: "главная кнопка" },
+  { fg: "--signal-text", bg: "--signal", kind: "text", note: "найденное окно" },
   { fg: "--accent", bg: "--bg", kind: "text", note: "ссылка / «через 2 ч»" },
   { fg: "--accent-text", bg: "--accent", kind: "text", note: "счётчик-бейдж" },
   { fg: "--meeting-text", bg: "--meeting", kind: "text", note: "подпись встречи" },
@@ -53,11 +57,8 @@ export function Contrast() {
   useEffect(() => {
     const style = getComputedStyle(document.documentElement);
     const token = (name: string) => style.getPropertyValue(name).trim();
-    // Под карточкой и полупрозрачными токенами лежит страница; под страницей — самый тёмный край неба.
-    const page = over(parse(token("--bg"))!, [255, 255, 255, 1]);
-    // В тёмной теме страница — небо: худший случай — самое светлое место,
-    // свечение горизонта у подвала (#0F163A под 38% #2656CE).
-    const pages: Rgba[] = luminance(page) < 0.1 ? [page, [24, 46, 114, 1]] : [page];
+    // Всё полупрозрачное лежит на листе; сама подложка (--bg) непрозрачна.
+    const sheet = parse(token("--sheet"))!;
     const ratioOn = (pair: (typeof PAIRS)[number], under: Rgba) => {
       const bg = over(parse(token(pair.bg))!, under);
       const fg = over(parse(token(pair.fg))!, bg);
@@ -68,9 +69,7 @@ export function Contrast() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setRows(
       PAIRS.map((pair) => {
-        // Непрозрачный фон (кнопка, бейдж) от неба не зависит.
-        const opaque = parse(token(pair.bg))![3] === 1 && pair.bg !== "--bg";
-        const ratio = Math.min(...(opaque ? [page] : pages).map((under) => ratioOn(pair, under)));
+        const ratio = ratioOn(pair, sheet);
         return {
           note: pair.note,
           fg: pair.fg,

@@ -31,8 +31,8 @@ export default async function TelegramLoginPage() {
     <>
       <Topbar lang={lang} />
       <main className="wrap">
-        <div className="card" style={{ maxWidth: 440, margin: "32px auto" }}>
-          <h1 style={{ fontSize: 22 }}>{t(linking ? "w_tglink_title" : "w_tglogin_title")}</h1>
+        <div className="card solo">
+          <h1>{t(linking ? "w_tglink_title" : "w_tglogin_title")}</h1>
           {linking && <p className="small muted">{t("w_tglink_lead")}</p>}
           <ol className="tglogin-steps small">
             <li>{t("w_tglogin_step1")}</li>

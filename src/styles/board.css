@@ -1,30 +1,32 @@
 /* Доска группы: лучшее время, кто должен прийти, недели, варианты. */
 
 /* --- лучшие окна недели ---
-   Строки в одной рамке, а не высокие карточки: на телефоне три карточки
+   Строки с волосяными линиями, без рамки вокруг: на телефоне три карточки
    занимали весь первый экран, а таблица уезжала на три экрана вниз. */
 .best-list {
+  container-type: inline-size;
   list-style: none;
   margin: 16px 0 0;
   padding: 0;
-  border: 1px solid var(--card-line);
-  border-radius: var(--r-xl);
 }
 .best-item {
   display: flex;
   align-items: center;
   gap: 8px 16px;
   flex-wrap: wrap;
-  padding: 12px 16px;
-}
-.best-item + .best-item {
+  padding: 12px 0;
   border-top: 1px solid var(--border);
 }
 .best-time {
   min-width: 132px;
   font-weight: 500;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+}
+/* Узкая карточка (телефон, колонка справа): время окна — своей строкой,
+   кнопка остаётся справа от дней. Считаем ширину карточки, а не экрана. */
+@container (max-width: 460px) {
+  .best-time {
+    flex-basis: 100%;
+  }
 }
 .best-text {
   flex: 1;
@@ -34,21 +36,19 @@
 }
 .best-days {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
 }
-/* «Назначить» у лучшего окна — главное действие: белая кнопка (ink в светлой
-   теме). У остальных — обводка: одно главное действие на карточку. */
+/* «Назначить» у лучшего окна — главное действие, как .btn-primary: лайм в
+   тёмной теме, чернила в светлой. У остальных — тихая заливка. :where держит
+   специфичность .btn, чтобы цвет текста при наведении (forms.css) не перебить. */
 .best-item .btn {
   flex: none;
 }
-.best-item:first-child .btn {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--ink-text);
-}
-.best-item:first-child .btn:hover {
-  background: transparent;
-  color: var(--text);
+:where(.best-item:first-child) .btn {
+  --sweep: var(--cta-sweep);
+  --sweep-text: var(--cta-sweep-text);
+  background: var(--cta);
+  color: var(--cta-text);
 }
 /* Крестик закрытия стоит в строке заголовка и не раздувает её высоту. */
 .best-head {
@@ -58,13 +58,15 @@
 .best-close {
   width: 32px;
   height: 32px;
-  margin: -4px -6px -4px 0;
+  margin: -4px -8px -4px 0;
   border-color: transparent;
   background: transparent;
   color: var(--muted);
 }
-.best-close:hover {
-  color: var(--text);
+@media (hover: hover) {
+  .best-close:hover {
+    color: var(--text);
+  }
 }
 @media (pointer: coarse) {
   .best-close {
@@ -85,7 +87,7 @@
   align-items: center;
   justify-content: flex-start;
   gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 .who-head .label {
   margin: 0;
@@ -118,14 +120,15 @@
   gap: 8px;
   flex-wrap: wrap;
 }
+/* Чип дня — клетка (скруглённый квадрат), а не пилюля: заливка без обводки,
+   выбранный — ink. */
 .daychip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   height: 40px;
-  padding: 0 14px;
-  /* Пилюля выбора qairuhub: заливка без обводки, выбранная — ink. */
-  border-radius: var(--r-full);
+  padding: 0 16px;
+  border-radius: var(--r-md);
   border: 1px solid transparent;
   background: var(--seg-fill);
   color: var(--text);
@@ -134,12 +137,17 @@
   line-height: 18px;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 150ms var(--ease), border-color 150ms var(--ease),
-    color 150ms var(--ease), transform 150ms var(--ease);
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    color var(--dur-base) var(--ease),
+    transform var(--dur-fast) var(--ease);
 }
-.daychip:hover {
-  background: var(--hover);
-  border-color: var(--hairline);
+@media (hover: hover) {
+  .daychip:not(.active):hover {
+    background: var(--hover);
+    border-color: var(--hairline);
+  }
 }
 @media (pointer: coarse) {
   .daychip {
@@ -153,7 +161,6 @@
 }
 .daychip:active {
   transform: scale(0.97);
-  transition-duration: 75ms;
 }
 .daychip .count {
   font-variant-numeric: tabular-nums;
@@ -161,6 +168,8 @@
   color: var(--muted);
 }
 .daychip.empty {
+  /* .empty — ещё и «пусто» в карточке: его отступ делал чип выше соседних. */
+  padding: 0 16px;
   color: var(--muted);
 }
 .daychip.active {
@@ -193,10 +202,10 @@
 }
 
 .who-hint {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
 }
 .windows-meta {
-  margin: 2px 0 6px;
+  margin: 2px 0 8px;
 }
 
 /* --- карта на телефоне: один день крупными строками ---
@@ -216,7 +225,7 @@
 }
 .heat-days {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   margin: 4px -16px 12px;
   padding: 0 16px 4px;
   overflow-x: auto;
@@ -232,7 +241,7 @@
   gap: 0;
   height: 48px;
   min-width: 56px;
-  padding: 0 10px;
+  padding: 0 12px;
   line-height: 16px;
 }
 .daychip-date {
@@ -244,43 +253,59 @@
   border-color: var(--accent);
   color: var(--accent);
 }
+/* Строки дня — списком с волосяными линиями, без плашек и без второго фона. */
 .agenda {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 6px;
+  gap: 0;
   touch-action: pan-y;
+}
+.agenda > li {
+  border-top: 1px solid var(--border);
 }
 .agenda-row {
   width: 100%;
   display: grid;
-  grid-template-columns: 56px 52px minmax(0, 1fr);
-  gap: 10px;
+  grid-template-columns: 84px 52px minmax(0, 1fr); /* время моноширинное: «08:00–08:50» в одну строку */
+  gap: 8px;
   align-items: center;
   min-height: 52px;
-  padding: 6px 10px 6px 6px;
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  background: var(--surface);
+  padding: 4px 8px 4px 0;
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
   color: var(--text);
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background-color 150ms var(--ease), transform 150ms var(--ease);
+  transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
 .agenda-row:active {
   transform: scale(0.99);
-  transition-duration: 75ms;
+  background: var(--hover);
 }
 .agenda-row.past {
   opacity: 0.45;
 }
-.agenda-row.current {
-  border-color: var(--danger);
-  box-shadow: inset 3px 0 0 var(--danger);
+/* «Сейчас» — красная черта в поле слева от строки, как линия на карте;
+   колонки строки при этом не сдвигаются. */
+.agenda-row {
+  position: relative;
+}
+.agenda-row.current::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: var(--r-full);
+  background: var(--danger);
 }
 .agenda-time {
+  white-space: nowrap;
   display: grid;
   font-size: 12px;
   line-height: 16px;
@@ -297,7 +322,7 @@
 }
 .agenda-row.pause {
   min-height: 32px;
-  padding-block: 2px;
+  padding-block: 0;
 }
 .agenda-row.pause .agenda-count {
   height: 20px;
@@ -310,7 +335,7 @@
   font-family: inherit;
   text-align: left;
   cursor: pointer;
-  padding: 1px 10px;
+  padding: 1px 12px;
   border-radius: var(--r-full);
   background: var(--surface-2);
   color: var(--muted);
@@ -332,15 +357,18 @@
   height: 40px;
   border-radius: var(--r-md);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   overflow: hidden;
 }
 /* Счётчик на светлых ступенях — тёмный, на тёмных — белый. */
 .agenda-count.h0,
-.agenda-count.h1,
-.agenda-count.h2 {
+.agenda-count.h1 {
   color: #03263a;
+}
+/* Средняя ступень: ни белый, ни обычный тёмный не дают 4,5:1 — нужен почти чёрный. */
+.agenda-count.h2 {
+  color: #02101a;
 }
 .agenda-count.h3,
 .agenda-count.h4,
@@ -348,6 +376,8 @@
   color: #ffffff;
 }
 .agenda-count.meeting {
+  /* .meeting — ещё и карточка встречи: её отступ сдвигал значок вниз. */
+  padding: 0;
   background: var(--meeting);
   color: var(--meeting-text);
 }
@@ -366,7 +396,7 @@
   line-height: 18px;
 }
 .agenda-who {
-  font-weight: 600;
+  font-weight: 500;
   overflow-wrap: anywhere;
 }
 /* Склейка одинаковых пар: строка «1–6» со стрелкой, нажатие раскрывает пары. */
@@ -411,6 +441,13 @@
   margin-bottom: 0;
   min-width: 0;
 }
+/* Карта недели — главное на странице: лежит прямо на листе, без заливки и
+   боковых отступов (карточкой остаётся только её служебная обвязка). */
+.card.heatmap {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
 .board-rail {
   display: grid;
   gap: 20px;
@@ -429,7 +466,7 @@
   gap: 8px;
   min-height: 40px;
   padding: 0 16px;
-  border: 1px solid var(--card-line);
+  border: 0;
   border-radius: var(--r-md);
   background: var(--card);
   color: var(--text);
@@ -437,16 +474,20 @@
   font-size: 14px;
   cursor: pointer;
   transition:
-    border-color 150ms var(--ease),
-    background-color 150ms var(--ease),
+    background-color var(--dur-fast) var(--ease),
     scale var(--dur-fast) var(--ease);
 }
 .chipbtn b {
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
-.chipbtn:hover {
-  border-color: var(--ink);
-  background: var(--card-hover);
+@media (hover: hover) {
+  .chipbtn:hover {
+    background: var(--card-hover);
+  }
+}
+.chipbtn:active {
+  scale: 0.97;
 }
 @media (pointer: coarse) {
   .chipbtn {
@@ -494,7 +535,7 @@
   }
 }
 
-/* --- полоса подбора: длительность кнопками, люди кружками --- */
+/* --- полоса подбора: длительность кнопками, люди знаками-клетками --- */
 .pick-summary {
   display: none;
 }
@@ -515,16 +556,18 @@
   flex: 1 1 320px;
   min-width: 0;
 }
+/* Панель сегментов — тихая заливка без рамки; подложку выбранного рисует
+   [data-thumb] из motion.css, .active держит вид до первого замера. */
 .seg {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 2px;
-  padding: 3px;
+  padding: 4px;
   border-radius: var(--r-lg);
   background: var(--seg-fill);
 }
 .seg button {
-  height: 34px;
+  height: 36px;
   padding: 0 12px;
   border: 0;
   border-radius: var(--r-sm);
@@ -534,11 +577,19 @@
   font-size: 14px;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-base) var(--ease),
+    transform var(--dur-fast) var(--ease);
 }
-.seg button:hover {
-  background: var(--hover);
-  color: var(--text);
+@media (hover: hover) {
+  .seg button:not(.active):hover {
+    background: var(--hover);
+    color: var(--text);
+  }
+}
+.seg button:active {
+  transform: scale(0.97);
 }
 .seg button.active {
   background: var(--ink);
@@ -554,12 +605,12 @@
 }
 .pick-help summary {
   list-style: none;
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--card-line);
-  border-radius: var(--r-full);
+  border-radius: var(--r-sm);
+  background: var(--seg-fill);
   color: var(--muted);
   font-size: 12px;
   cursor: pointer;
@@ -578,7 +629,7 @@
   left: -8px;
   width: min(320px, 80vw);
   margin: 0;
-  padding: 10px 12px;
+  padding: 12px 12px;
   background: var(--popover);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-float);
@@ -590,7 +641,7 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 6px;
+  gap: 4px 8px;
 }
 .who-avatar {
   display: grid;
@@ -607,30 +658,35 @@
   line-height: 16px;
   cursor: pointer;
 }
+/* Знак человека — клетка, а не круг. Включённый — тихо: --accent-soft и
+   синий текст; выключенный — контур. */
 .who-avatar-mark {
   position: relative;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   border: 2px solid transparent;
-  border-radius: var(--r-full);
+  border-radius: var(--r-md);
   background: var(--seg-fill);
   color: var(--muted);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   transition:
-    background-color 150ms var(--ease),
-    color 150ms var(--ease),
-    box-shadow 150ms var(--ease),
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    box-shadow var(--dur-fast) var(--ease),
     scale var(--dur-base) var(--ease-spring);
 }
 .who-avatar.on {
   color: var(--text);
 }
 .who-avatar.on .who-avatar-mark {
-  background: var(--accent);
-  color: var(--accent-text);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.who-avatar:active:not(.off) .who-avatar-mark {
+  scale: 0.92;
 }
 /* Снятый человек — перечёркнут: видно, что его нарочно не считают. */
 .who-avatar:not(.on):not(.off) .who-avatar-mark::after {
@@ -642,16 +698,20 @@
   border-top: 2px solid var(--muted);
   transform: rotate(-45deg);
 }
-.who-avatar:hover:not(.off) .who-avatar-mark,
+@media (hover: hover) {
+  .who-avatar:hover:not(.off) .who-avatar-mark {
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+}
 .who-avatar.spotted .who-avatar-mark {
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
 }
 .who-avatar.off {
   cursor: not-allowed;
 }
 .who-avatar.off .who-avatar-mark {
   background: transparent;
-  border: 2px dashed var(--card-line);
+  border: 2px dashed var(--hairline);
 }
 .who-avatar-name {
   max-width: 60px;
@@ -660,7 +720,7 @@
   white-space: nowrap;
 }
 .who-off {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
 }
 /* Большая группа: одна кнопка, список с поиском. */
 .who-picker {
@@ -670,23 +730,30 @@
 .who-picker-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 42px;
+  gap: 12px;
+  min-height: 44px;
   padding: 0 12px 0 8px;
-  border: 1px solid var(--card-line);
+  border: 0;
   border-radius: var(--r-md);
-  background: var(--card);
+  background: var(--seg-fill);
   color: var(--text);
   font: inherit;
   font-size: 14px;
   cursor: pointer;
   transition:
-    border-color 150ms var(--ease),
+    background-color var(--dur-fast) var(--ease),
     scale var(--dur-fast) var(--ease);
 }
-.who-picker-btn:hover,
+@media (hover: hover) {
+  .who-picker-btn:hover {
+    background: var(--hover);
+  }
+}
 .who-picker-btn[aria-expanded="true"] {
-  border-color: var(--ink);
+  background: var(--hover);
+}
+.who-picker-btn:active {
+  scale: 0.98;
 }
 .who-picker-icon {
   transform: rotate(90deg);
@@ -696,17 +763,18 @@
   display: inline-flex;
 }
 .who-stack span {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   display: grid;
   place-items: center;
   margin-left: -8px;
   border: 2px solid var(--card);
-  border-radius: var(--r-full);
-  background: var(--accent);
-  color: var(--accent-text);
+  border-radius: var(--r-sm);
+  /* Непрозрачная смесь: знаки налезают друг на друга, прозрачность просвечивала бы. */
+  background: color-mix(in srgb, var(--accent) 22%, var(--card));
+  color: var(--accent);
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 500;
 }
 .who-stack span:first-child {
   margin-left: 0;
@@ -731,7 +799,7 @@
 .who-panel input {
   width: 100%;
   min-height: 38px;
-  padding: 8px 10px;
+  padding: 8px 12px;
   border: 1px solid var(--card-line);
   border-radius: var(--r-input);
   background: var(--bg);
@@ -749,8 +817,8 @@
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 8px;
+  gap: 12px;
+  padding: 8px 8px;
   border: 0;
   border-radius: var(--r-md);
   background: transparent;
@@ -773,11 +841,12 @@
   height: 28px;
   flex: none;
   border: 0;
+  border-radius: var(--r-sm);
   font-size: 11px;
 }
 .who-row-btn[aria-checked="true"] .who-avatar-mark {
-  background: var(--accent);
-  color: var(--accent-text);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 .who-row-name {
   flex: 1;
@@ -818,14 +887,14 @@
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 6px;
+  padding-top: 8px;
   border-top: 1px solid var(--border);
 }
 /* Узкий экран: полоса — одна строка-сводка, раскрывается нажатием. */
 @media (max-width: 899px), (max-height: 560px) {
   .pick-bar {
-    padding-top: 6px;
-    padding-bottom: 6px;
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
   .pick-bar.open {
     padding-bottom: 16px;
@@ -856,14 +925,14 @@
     flex: none;
     color: var(--muted);
     transform: rotate(90deg);
-    transition: transform 150ms var(--ease);
+    transition: transform var(--dur-base) var(--ease);
   }
   .pick-bar.open .pick-summary-icon {
     transform: rotate(-90deg);
   }
   .pick-body {
     display: none;
-    margin-top: 10px;
+    margin-top: 12px;
   }
   .pick-bar.open .pick-body {
     display: flex;

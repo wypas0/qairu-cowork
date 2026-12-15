@@ -147,7 +147,7 @@ export function MeetingForm({
             setTyped(text);
           }}
         />
-        <p className="small muted" style={{ marginTop: 5 }}>
+        <p className="small muted" style={{ marginTop: 4 }}>
           {labels.whenHint}
         </p>
       </div>

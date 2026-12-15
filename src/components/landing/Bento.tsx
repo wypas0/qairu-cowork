@@ -1,6 +1,6 @@
 import { type Lang, t as tl, tn, translator, weekdayShort } from "@/i18n";
-import { BentoGrid } from "./BentoGrid";
 import { initials } from "../friends/initials";
+import { Seen } from "./Seen";
 import { type BestOption, TileBest } from "./TileBest";
 import { TileBot } from "./TileBot";
 import { TileCampus } from "./TileCampus";
@@ -36,7 +36,7 @@ const LANG_SHORT: [Lang, string][] = [
 ];
 
 /**
- * Л4. «Что внутри»: шесть стеклянных плиток с маленькими живыми виджетами.
+ * Л4. «Что внутри»: шесть плиток с маленькими живыми виджетами.
  * Заголовки и тексты — с сервера; виджеты — отдельные клиентские компоненты,
  * которым тексты приходят готовыми (словари в браузер не едут). Тексты не
  * обещают того, чего нет в продукте: меняется поведение — поправь плитку.
@@ -57,7 +57,7 @@ export function Bento({ lang }: { lang: string }) {
       <h2 id="bento-title" className="section-title">
         {t("w_l_bento_title")}
       </h2>
-      <BentoGrid>
+      <Seen className="bento">
         <article className="tile tile-wide">
           <h3>{t("w_best_title")}</h3>
           <p className="small muted">{t("w_l_best_d")}</p>
@@ -127,7 +127,7 @@ export function Bento({ lang }: { lang: string }) {
             }))}
           />
         </article>
-      </BentoGrid>
+      </Seen>
     </section>
   );
 }

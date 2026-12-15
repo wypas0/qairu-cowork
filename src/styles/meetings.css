@@ -11,46 +11,50 @@
 .meeting-meta span {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
+}
+/* Второй пункт — время встречи: цифры не прыгают. Не моно: там бывает и «скоро». */
+.meeting-meta span:nth-child(2) {
+  font-variant-numeric: tabular-nums;
 }
 .tally {
   display: flex;
-  gap: 14px;
-  margin-top: 10px;
+  gap: 16px;
+  margin-top: 12px;
   font-variant-numeric: tabular-nums;
 }
 .tally span {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 /* Карточка встречи: кто идёт, кто нет, кто молчит. */
 .meeting-title {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 .answers {
   display: grid;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 16px;
 }
 .answer-group {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 .answer-label {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-width: 132px;
   font-size: 13px;
   line-height: 18px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--muted);
 }
 .answer-label.answer-yes {
@@ -64,29 +68,29 @@
   flex-wrap: wrap;
   gap: 4px;
 }
-/* Кружок с инициалом вместо фото: фотографии есть не у всех, а имя есть всегда. */
+/* Клетка с инициалом вместо фото: фотографии есть не у всех, а имя есть всегда. */
 .mark {
   width: 28px;
   height: 28px;
   display: grid;
   place-items: center;
-  border-radius: var(--r-full);
+  border-radius: var(--r-sm);
   background: var(--surface-2);
   color: var(--text);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
 }
-/* Тех, кто идёт, видно и по кружкам: это главная строка карточки. */
+/* Тех, кто идёт, видно и по знакам: это главная строка карточки (тихо, не сплошным синим). */
 .answer-group.group-yes .mark {
-  background: var(--accent);
-  color: var(--accent-text);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 .comments {
   list-style: none;
   margin: 12px 0 0;
   padding: 0;
   display: grid;
-  gap: 6px;
+  gap: 8px;
 }
 .comments .icon {
   color: var(--muted);
@@ -122,7 +126,7 @@ summary.small {
 .cell-popover-meeting {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 .pp-chevron,
 .pp-ok {
@@ -144,13 +148,13 @@ summary.small {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 .response-comment {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
-  margin-left: 22px;
+  gap: 8px;
+  margin-left: 24px;
 }
 .response-comment .icon {
   margin-top: 2px;
@@ -167,7 +171,7 @@ summary.small {
 }
 .settings-summary {
   margin: 0;
-  padding-left: 18px;
+  padding-left: 20px;
   color: var(--muted);
 }
 
@@ -191,16 +195,15 @@ fieldset.field .field {
 /* --- прошедшая встреча: итоги и «повторить» --- */
 .meeting-after {
   display: grid;
-  gap: 10px;
+  gap: 12px;
   margin-top: 12px;
 }
 .summary {
   display: grid;
-  gap: 6px;
-  padding: 12px 14px;
-  border: 1px solid var(--border);
+  gap: 8px;
+  padding: 12px 16px;
   border-radius: var(--r-lg);
-  background: var(--surface-2);
+  background: var(--seg-fill);
 }
 .summary-text {
   margin: 0;

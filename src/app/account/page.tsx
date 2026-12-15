@@ -42,8 +42,8 @@ export default async function AccountPage({
     <>
       <Topbar lang={user.lang} />
       <main className="wrap">
-        <div className="card" style={{ maxWidth: 520, margin: "32px auto" }}>
-          <h1 style={{ fontSize: 22 }}>{t("w_acct_title")}</h1>
+        <div className="card solo">
+          <h1>{t("w_acct_title")}</h1>
           <p className="muted">{displayName(user)}</p>
 
           {errorKey && (

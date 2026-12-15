@@ -7,10 +7,10 @@
   flex: none;
   display: grid;
   place-items: center;
-  border-radius: var(--r-full);
-  background: var(--accent);
-  color: var(--accent-text);
-  font-weight: 600;
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
   line-height: 1;
   object-fit: cover;
 }
@@ -56,7 +56,7 @@ img.fr-avatar {
 }
 .fr-who b {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -71,7 +71,7 @@ img.fr-avatar {
   overflow-wrap: anywhere;
 }
 .fr-main b {
-  font-weight: 600;
+  font-weight: 500;
 }
 .fr-actions {
   display: flex;
@@ -108,7 +108,7 @@ img.fr-avatar {
 .fr-filter input {
   width: 100%;
   min-height: 44px;
-  padding: 10px 14px 10px 40px;
+  padding: 12px 16px 12px 40px;
   background: var(--field);
   color: var(--text);
   border: 1px solid var(--field-line);
@@ -157,7 +157,6 @@ img.fr-avatar {
 }
 .fr-found {
   margin-top: 12px;
-  border: 1px solid var(--border);
 }
 .fr-search-note {
   margin: 12px 0 0;
@@ -232,7 +231,7 @@ img.fr-avatar {
   justify-content: space-between;
   gap: 16px;
   margin: 0;
-  padding: 14px 0;
+  padding: 16px 0;
   border-top: 1px solid var(--border);
   color: var(--text);
   font-size: 15px;
@@ -268,7 +267,7 @@ img.fr-avatar {
 }
 .fr-visible .fr-switch-row {
   clear: left;
-  padding: 10px 0;
+  padding: 12px 0;
   font-size: 14px;
 }
 .fr-visible legend + .fr-switch-row,
@@ -341,7 +340,7 @@ img.fr-avatar {
   margin: 16px 0 0;
   font-size: 13px;
   line-height: 18px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--muted);
 }
 .fr-sub-note {
@@ -355,7 +354,7 @@ img.fr-avatar {
 .fr-axis {
   position: relative;
   height: 16px;
-  margin: 16px 0 6px calc(var(--fr-day-w) + 12px);
+  margin: 16px 0 8px calc(var(--fr-day-w) + 12px);
   font-size: 11px;
   line-height: 16px;
   color: var(--muted);
@@ -371,7 +370,7 @@ img.fr-avatar {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 .fr-days li {
   display: grid;
@@ -427,19 +426,18 @@ img.fr-avatar {
   gap: 12px;
   width: 100%;
   min-height: 56px;
-  padding: 8px 12px;
-  border: 1px solid var(--card-line);
-  border-radius: var(--r-lg);
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   background: transparent;
   color: var(--text);
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+  transition: background-color 150ms var(--ease);
 }
-.pp-time-head:hover {
-  background: var(--hover);
-  border-color: var(--hairline);
+.pp-time-head:hover .pp-time-icon {
+  color: var(--text);
 }
 .pp-time-text {
   display: grid;
@@ -465,7 +463,7 @@ img.fr-avatar {
   display: none;
 }
 .pp-time > .label {
-  margin: 0 0 -10px;
+  margin: 0 0 -12px;
 }
 .pp-controls {
   display: flex;
@@ -473,7 +471,7 @@ img.fr-avatar {
   gap: 12px 24px;
 }
 .pp-form .fr-axis {
-  margin: 0 10px -10px calc(var(--fr-day-w) + 22px);
+  margin: 0 12px -12px calc(var(--fr-day-w) + 24px);
 }
 .pp-days {
   display: grid;
@@ -491,7 +489,7 @@ img.fr-avatar {
   align-items: center;
   gap: 4px 12px;
   width: 100%;
-  padding: 8px 10px;
+  padding: 8px 12px;
   border: 0;
   border-radius: var(--r-lg);
   background: transparent;
@@ -512,7 +510,7 @@ img.fr-avatar {
 }
 .pp-day[aria-checked="true"] .fr-day {
   color: var(--text);
-  font-weight: 600;
+  font-weight: 500;
 }
 .fr-strip.unknown {
   opacity: 0.6;
@@ -526,8 +524,8 @@ img.fr-avatar {
 .pp-starts {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 2px 10px 12px calc(var(--fr-day-w) + 22px);
+  gap: 8px;
+  padding: 2px 12px 12px calc(var(--fr-day-w) + 24px);
 }
 .pp-starts .daychip {
   height: 32px;
@@ -536,7 +534,7 @@ img.fr-avatar {
 }
 @media (max-width: 520px) {
   .pp-starts {
-    padding-left: 10px;
+    padding-left: 12px;
   }
 }
 @media (pointer: coarse) {
@@ -551,7 +549,7 @@ img.fr-avatar {
   margin: 0;
   font-size: 15px;
   line-height: 22px;
-  font-weight: 600;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 .pp-chosen.muted {
@@ -607,7 +605,7 @@ img.fr-avatar {
 }
 .fr-pick .checkbox {
   margin: 0;
-  padding: 6px 0;
+  padding: 8px 0;
 }
 .fr-pick input:disabled + span {
   color: var(--muted);
@@ -634,7 +632,7 @@ img.fr-avatar {
 .pp-menu-end {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 .pp-menu-end .count-badge {
   margin-left: 0;

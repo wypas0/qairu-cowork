@@ -595,7 +595,7 @@ export function ScheduleEditor({
       <section className="card choose-card">
         <h2>{labels.chooseTitle}</h2>
         <p className="small muted">{labels.chooseLead}</p>
-        <ul className="choose-list">
+        <ul className="choose-list dimlist">
           <li>
             <a
               className="choose-row choose-main"

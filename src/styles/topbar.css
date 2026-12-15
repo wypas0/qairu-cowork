@@ -4,14 +4,10 @@
 .topbar {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   padding: calc(12px + var(--safe-top)) max(20px, var(--safe-right)) 12px max(20px, var(--safe-left));
-  border-bottom: 1px solid var(--border);
-  /* Полупрозрачная над небом, как шапка qairuhub. */
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
-  /* Префикс первым: сборщик CSS оставляет последнее объявление, а Chrome понимает только обычное. */
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  /* Шапка — часть подложки: лист уезжает под неё. */
+  background: var(--bg);
   position: sticky;
   top: 0;
   z-index: 20;
@@ -19,11 +15,10 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   font-size: 17px;
-  line-height: 22px;
+  line-height: 24px;
   font-weight: 600;
-  letter-spacing: -0.005em;
   text-decoration: none;
   color: var(--text);
   min-width: 0;
@@ -56,16 +51,18 @@
   width: 44px;
   height: 44px;
   flex: none;
-  border-radius: var(--r-full);
-  border: 1px solid var(--btn-line);
-  background: transparent;
+  border-radius: var(--r-btn);
+  border: 1px solid transparent;
+  background: var(--seg-fill);
   color: var(--text);
   cursor: pointer;
-  transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 150ms var(--ease);
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
 }
 .icon-btn:hover {
-  background: var(--hover);
-  border-color: var(--hairline);
+  background: color-mix(in srgb, var(--text) 16%, transparent);
 }
 .icon-btn:active {
   transform: scale(0.94);
@@ -77,10 +74,17 @@
   margin: 0 auto;
   padding: 32px max(16px, var(--safe-right)) calc(64px + var(--safe-bottom)) max(16px, var(--safe-left));
 }
+/* Лист: содержимое страницы лежит на подложке одним скруглённым листом. На
+   телефоне он во всю ширину, на компьютере — с полями. Лендинг (.landing)
+   собирает свои листы сам. */
+main.wrap:not(.landing) {
+  background: var(--sheet);
+  border-radius: var(--r-3xl);
+}
 .foot {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 8px max(16px, var(--safe-right)) calc(40px + var(--safe-bottom)) max(16px, var(--safe-left));
+  padding: 24px max(16px, var(--safe-right)) calc(40px + var(--safe-bottom)) max(16px, var(--safe-left));
   color: var(--muted);
   font-size: 13px;
   line-height: 18px;
@@ -94,19 +98,17 @@ body:has(.shell) > .foot {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 16px 40px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
 }
 .foot-about {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   max-width: 440px;
   justify-items: start;
 }
 .foot-brand {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   color: var(--text);
   font-size: 14px;
   font-weight: 600;
@@ -151,13 +153,18 @@ body:has(.shell) > .foot {
 }
 @media (min-width: 1024px) {
   .wrap {
-    padding-top: 48px;
+    padding-top: 40px;
     padding-left: max(32px, var(--safe-left));
     padding-right: max(32px, var(--safe-right));
   }
   .foot {
     padding-left: max(32px, var(--safe-left));
     padding-right: max(32px, var(--safe-right));
+  }
+}
+@media (min-width: 640px) {
+  main.wrap:not(.landing) {
+    width: calc(100% - 24px);
   }
 }
 @media (max-width: 560px) {

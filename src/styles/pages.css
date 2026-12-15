@@ -13,6 +13,10 @@
   border-bottom: 1px solid var(--border);
   vertical-align: top;
 }
+/* Значения — обычным шрифтом: .tnum на ячейках даёт моно и словам («не задан»). */
+.acct-table td {
+  font-family: inherit;
+}
 .acct-table th {
   font-weight: 500;
   color: var(--muted);
@@ -23,7 +27,7 @@
 /* --- вход только через Telegram --- */
 .tg-signin {
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 .login-password {
   margin-top: 20px;
@@ -37,13 +41,11 @@
 
 /* --- вход через Telegram --- */
 .tg-btn {
+  --sweep: #229ed9;
+  --sweep-text: #ffffff;
   background: #2aabee;
   border-color: #2aabee;
   color: #ffffff;
-}
-.tg-btn:hover {
-  background: #229ed9;
-  border-color: #229ed9;
 }
 .divider {
   display: flex;
@@ -62,16 +64,16 @@
 }
 .tglogin-steps {
   margin: 0 0 16px;
-  padding-left: 18px;
+  padding-left: 20px;
   color: var(--muted);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 .waiting {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   margin: 16px 0;
 }
 .spinner {
@@ -109,18 +111,18 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 4px;
   padding: 4px;
-  border-radius: var(--r-full);
+  border-radius: var(--r-lg);
   background: var(--surface-2);
 }
 .pp-theme button {
   height: 32px;
   border: 0;
-  border-radius: var(--r-full);
+  border-radius: var(--r-md);
   background: transparent;
   color: var(--muted);
   font: inherit;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color 150ms var(--ease), color 150ms var(--ease);
 }
@@ -141,9 +143,9 @@
 .pp-ok {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   color: var(--success);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* Внутри Telegram часть действий берут на себя нативные кнопки

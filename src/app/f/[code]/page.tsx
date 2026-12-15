@@ -46,7 +46,7 @@ export default async function FriendLinkPage({
       <Topbar lang={lang} />
       <main className="wrap">
         <FlashToast message={flash.message} tone={flash.tone} params={["fr"]} />
-        <section className="card fr-link-page">
+        <section className="card solo fr-link-page">
           {!usable ? (
             <>
               <h1>{t("w_fr_link_dead_title")}</h1>

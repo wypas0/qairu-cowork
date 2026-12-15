@@ -31,8 +31,8 @@ export default async function ConnectTelegramPage({
     <>
       <Topbar lang={user.lang} />
       <main className="wrap">
-        <div className="card" style={{ maxWidth: 460, margin: "32px auto" }}>
-          <h1 style={{ fontSize: 22 }}>{t("w_connect_title")}</h1>
+        <div className="card solo">
+          <h1>{t("w_connect_title")}</h1>
           <p>{t("w_connect_lead", { name: displayName(user) })}</p>
           <p className="small muted">{t("w_connect_why")}</p>
 

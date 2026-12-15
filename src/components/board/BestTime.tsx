@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import type { BoardBest } from "@/lib/group";
 import { IconClose } from "../icons";
 import { type CardMotion, cardMotion } from "../motion";
@@ -30,6 +32,10 @@ export function BestTime({
   onToggle: (hide: boolean) => void;
   onPick: (date: string, start: number, end: number, text: string) => void;
 }) {
+  // Пришли другие окна — время перелистывается; то, с чем страница открылась, стоит.
+  const [initial] = useState(best);
+  const roll = best === initial ? undefined : "roll";
+
   if (hidden) {
     return (
       <section className="card best-collapsed">
@@ -63,12 +69,17 @@ export function BestTime({
           <h3>{labels.bestEmpty}</h3>
         </div>
       ) : (
-        <ul className="best-list">
+        <ul className="best-list dimlist">
           {best.map((item) => {
             const first = item.dates[0];
             return (
               <li className="best-item" key={`${first.date}-${item.start}`}>
-                <span className="type-title-3 best-time">{item.text}</span>
+                <span className="type-title-3 best-time">
+                  {/* Отыграло — снимаем: вернувшись на вкладку, время не перелистывается снова. */}
+                  <span className={roll} onAnimationEnd={(event) => (event.currentTarget.style.animation = "none")}>
+                    {item.text}
+                  </span>
+                </span>
                 <div className="best-text">
                   <b className="best-days">{daysText(item.dates, labels)}</b>
                   <span className="small muted">{whoText(item, total, labels)}</span>

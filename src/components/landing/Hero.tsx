@@ -1,40 +1,21 @@
 import Link from "next/link";
+import { Fragment } from "react";
 
 import { DEMO_PEOPLE } from "@/core/landingDemo";
 import { tn, translator, weekdayShort } from "@/i18n";
 import { HeroDemo, type HeroDemoLabels } from "./HeroDemo";
 import { OpenGroupsButton } from "./OpenGroupsButton";
 
-/**
- * Заголовок с одним акцентным словом рукописным шрифтом.
- *
- * Перенос строк не должен зависеть от шрифта акцентного слова (Р15): Caveat
- * включается после загрузки (DecoFonts) и уже своего запасного варианта, и
- * заголовок переносился иначе — всё ниже прыгало на строку. Поэтому хвост
- * заголовка с акцентом — неразрывный блок, ширину которому задаёт невидимая
- * копия в запасном шрифте (он есть с первой отрисовки и не меняется), а
- * видимая копия лежит поверх. Акцент во всех трёх языках стоит в конце
- * заголовка, так что разница ширины уходит в пустоту после него.
- */
-function withAccent(title: string, accent: string) {
-  const at = accent ? title.indexOf(accent) : -1;
-  if (at < 0) return title;
-  const tail = title.slice(at + accent.length);
-  return (
-    <>
-      {title.slice(0, at)}
-      <span className="accent-line">
-        <span className="accent-size" aria-hidden="true">
-          <i className="script-sizer">{accent}</i>
-          {tail}
-        </span>
-        <span className="accent-ink">
-          <i className="script-word">{accent}</i>
-          {tail}
-        </span>
+/** Слова заголовка — отдельными блоками: каждое поднимается из-под своей маски (landing.css). */
+function words(title: string) {
+  return title.split(" ").map((word, index) => (
+    <Fragment key={index}>
+      {index > 0 && " "}
+      <span className="hero-word" style={{ "--i": index } as React.CSSProperties}>
+        {word}
       </span>
-    </>
-  );
+    </Fragment>
+  ));
 }
 
 /** Тексты витрины: формы с числом считаются здесь, словари в браузер не едут. */
@@ -56,21 +37,16 @@ function demoLabels(lang: string): HeroDemoLabels {
 }
 
 /**
- * Л1. Витрина: заголовок, две кнопки и живая карта недели. Витрина тёмная в
- * обеих темах; небо — картинка на `.hero::before`, которая за указателем
- * чуть сдвигается (HeroDemo, landing.css).
+ * Л1. Витрина: заголовок, две кнопки и живая карта недели во всю ширину.
+ * Тёмная в обеих темах: на ней клетки карты горят ярче всего.
  */
 export function Hero({ lang, signedIn, createHref }: { lang: string; signedIn: boolean; createHref: string }) {
   const t = translator(lang);
   return (
-    <>
-      {/* Небо витрины — самый крупный элемент первого экрана (LCP). Фоновую
-          картинку браузер находит только после разбора CSS; ссылка в разметке
-          отдаёт её сразу и с высоким приоритетом. */}
-      <link rel="preload" as="image" href="/hero-sky.jpg" fetchPriority="high" />
-      <section className="hero sky-panel">
-        <div className="hero-text">
-          <h1 className="type-display">{withAccent(t("w_hero_title"), t("w_hero_accent"))}</h1>
+    <section className="hero">
+      <div className="hero-top">
+        <h1 className="type-display">{words(t("w_hero_title"))}</h1>
+        <div className="hero-side">
           <p className="lead">{t("w_hero_lead")}</p>
           <div className="hero-actions">
             {signedIn ? (
@@ -92,9 +68,9 @@ export function Hero({ lang, signedIn, createHref }: { lang: string; signedIn: b
             )}
           </div>
         </div>
-        {/* Сразу показываем сам продукт, а не рассказ о нём. */}
-        <HeroDemo labels={demoLabels(lang)} />
-      </section>
-    </>
+      </div>
+      {/* Сразу показываем сам продукт, а не рассказ о нём. */}
+      <HeroDemo labels={demoLabels(lang)} />
+    </section>
   );
 }

@@ -65,8 +65,8 @@ export default async function JoinPage({ params }: { params: Promise<{ slug: str
       <>
         <Topbar lang={chat.lang} />
         <main className="wrap">
-          <div className="card" style={{ maxWidth: 520, margin: "32px auto" }}>
-            <h1 style={{ fontSize: 22 }}>{t("w_join_title", { title: chat.title })}</h1>
+          <div className="card solo">
+            <h1>{t("w_join_title", { title: chat.title })}</h1>
             <p className="muted small">{t("w_join_confirm_lead", { name: displayName(user) })}</p>
             <form action={joinGroup.bind(null, slug)}>
               <button type="submit" className="btn btn-primary">
@@ -86,8 +86,8 @@ export default async function JoinPage({ params }: { params: Promise<{ slug: str
     <>
       <Topbar lang={chat.lang} />
       <main className="wrap">
-        <div className="card" style={{ maxWidth: 520, margin: "32px auto" }}>
-          <h1 style={{ fontSize: 22 }}>{t("w_join_title", { title: chat.title })}</h1>
+        <div className="card solo">
+          <h1>{t("w_join_title", { title: chat.title })}</h1>
           <p className="muted small">{t("w_join_lead")}</p>
 
           {count > 0 && <p className="small muted">{t("w_already_in", { count })}</p>}

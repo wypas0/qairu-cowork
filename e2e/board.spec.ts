@@ -1,6 +1,6 @@
 import type { Page } from "@playwright/test";
 
-import { expect, running, state, test } from "./fixtures";
+import { expect, expectCalmAfterEntrance, running, state, test } from "./fixtures";
 
 const group = () => `/g/${state().slug}`;
 
@@ -477,11 +477,11 @@ test.describe("состояния", () => {
     await page.goto(`${group()}/me`);
     await expect
       .poll(() => page.evaluate(() => (window as unknown as { __mainParams: { color?: string }[] }).__mainParams.at(-1)?.color))
-      .toBe("#ffffff");
+      .toBe("#c8f560");
     const last = await page.evaluate(
       () => (window as unknown as { __mainParams: { text_color?: string }[] }).__mainParams.at(-1)?.text_color,
     );
-    expect(last).toBe("#1b1b1b");
+    expect(last).toBe("#131619");
   });
 });
 
@@ -504,14 +504,14 @@ test.describe("без скачков", () => {
 });
 
 test.describe("витрина лендинга", () => {
-  test("шрифты витрины включаются после загрузки, небо грузится заранее", async ({ page }) => {
+  test("заголовок и время набраны шрифтами сайта, витрина и манифест на месте", async ({ page }) => {
     // Гость: витрина и формы «по коду» и «создать» под ней.
     await page.context().clearCookies();
     await page.goto("/");
-    await expect(page.locator("html")).toHaveClass(/deco-fonts/);
-    const family = await page.locator(".hero .script-word").evaluate((element) => getComputedStyle(element).fontFamily);
-    expect(family).toMatch(/Caveat/);
-    await expect(page.locator('head link[rel="preload"][href="/hero-sky.jpg"]')).toHaveCount(1);
+    const family = (selector: string) =>
+      page.locator(selector).first().evaluate((element) => getComputedStyle(element).fontFamily);
+    expect(await family(".hero h1")).toMatch(/Onest/);
+    expect(await family(".demo-ring-time")).toMatch(/JetBrains/);
     await expect(page.locator(".manifest")).toBeVisible();
   });
 
@@ -620,8 +620,8 @@ test.describe("панель профиля — на весь экран, отк�
     expect(await fixedTraps(page, ".profile-overlay")).toEqual([]);
   });
 
-  test("из шапки (её размытие не зажимает шторку): друзья на компьютере и группа на телефоне", async ({ page }) => {
-    // Здесь шапка — с backdrop-filter, а сайдбара нет: шторка открывается из шапки.
+  test("из шапки (липкая, но шторку не зажимает): друзья на компьютере и группа на телефоне", async ({ page }) => {
+    // Сайдбара здесь нет: шторка открывается из липкой шапки.
     await page.goto("/friends");
     await page.locator(".topbar").getByRole("button", { name: "Профиль" }).click();
     const panel = page.locator(".profile-panel");
@@ -654,12 +654,12 @@ test.describe("панель профиля — на весь экран, отк�
   });
 });
 
-test.describe("движение — только в ответ на действие", () => {
-  test("при загрузке ничего не въезжает, подложка вкладки уже на месте", async ({ page }) => {
+test.describe("движение — один вход страницы, дальше только отклик", () => {
+  test("при загрузке играет только общий вход, подложка вкладки уже на месте", async ({ page }) => {
     await page.goto(group());
     const tabs = page.locator(".tabs");
     await expect(tabs).toHaveAttribute("data-thumb", "live");
-    expect(await running(page)).toEqual([]);
+    await expectCalmAfterEntrance(page);
     // Подложка стоит под выбранной вкладкой, а залита теперь не сама кнопка.
     const placed = await tabs.evaluate((list) => {
       const active = list.querySelector<HTMLElement>('[aria-selected="true"]')!;
@@ -671,6 +671,29 @@ test.describe("движение — только в ответ на действ
     });
     expect(placed.x).toBe(placed.left);
     expect(placed.fill).toBe("rgba(0, 0, 0, 0)");
+  });
+
+  test("ответ на встречу возвращает ту же страницу — вход не играет второй раз", async ({ page }) => {
+    await page.goto(group());
+    await expect(page.locator("html")).toHaveAttribute("data-entered");
+    await page.evaluate(() => {
+      const seen: string[] = [];
+      (window as unknown as { __entrance: string[] }).__entrance = seen;
+      document.addEventListener("animationstart", (event) => {
+        if (/^(page-in|head-in)$/.test(event.animationName)) seen.push(event.animationName);
+      });
+    });
+    await page.getByRole("tab", { name: /Встречи/ }).click();
+    const answer = page.locator("#panel-meetings").getByRole("button", { name: "Может", exact: true }).first();
+    await Promise.all([page.waitForResponse((response) => response.request().method() === "POST"), answer.click()]);
+    await expect(answer).toHaveClass(/active/);
+    expect(await page.evaluate(() => (window as unknown as { __entrance: string[] }).__entrance)).toEqual([]);
+    // Другой адрес — вход свой: отметка снимается и ставится заново.
+    await page.getByRole("link", { name: "Моё расписание" }).first().click();
+    await expect(page).toHaveURL(/\/me$/);
+    await expect
+      .poll(() => page.evaluate(() => (window as unknown as { __entrance: string[] }).__entrance.includes("head-in")))
+      .toBe(true);
   });
 
   test("вкладки: подложка переезжает, содержимое приходит сбоку", async ({ page }) => {

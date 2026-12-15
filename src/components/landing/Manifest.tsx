@@ -23,7 +23,7 @@ export function Manifest({ lines }: { lines: string[] }) {
   const ref = useRef<HTMLParagraphElement>(null);
   useScrollProgress(ref, MANIFEST_RANGE);
   return (
-    <p ref={ref} className="manifest display-caps" aria-hidden="true">
+    <p ref={ref} className="manifest" aria-hidden="true">
       {lines.map((line, index) => (
         <span className="manifest-line" key={line} style={{ "--n": index } as React.CSSProperties}>
           <span className="manifest-dim">{line}</span>

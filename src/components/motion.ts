@@ -4,8 +4,8 @@ import { type RefObject, useEffect, useLayoutEffect, useState } from "react";
 
 /* Движение интерфейса в коде: уход слоёв, подложка выбранного сегмента и
    смена содержимого на месте. Оформление и ключевые кадры — в
-   src/styles/motion.css; правило одно — движение только в ответ на
-   действие человека, при загрузке страницы ничего не едет. */
+   src/styles/motion.css; там же правило: страница входит один раз, дальше
+   движется только то, чего коснулся человек. */
 
 /** Сколько доигрывает уход слоя — как --dur-exit в tokens.css. */
 export const EXIT_MS = 180;
@@ -142,9 +142,31 @@ export function useThumb(ref: RefObject<HTMLElement | null>, selected: unknown) 
  */
 export function slideIn(node: Element | null | undefined, direction: 1 | -1 | 0) {
   if (!node || calm() || typeof node.animate !== "function") return;
+  // Панель вкладки снова показали — общий вход страницы (page-in) второй раз не нужен.
+  if (node instanceof HTMLElement) node.style.animation = "none";
   const from = direction === 0 ? "translateY(8px)" : `translateX(${direction * 16}px)`;
   node.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: "none" }], {
     duration: 260,
     easing: EASE,
   });
+}
+
+/**
+ * Другая неделя — клетки загораются волной от того края, куда листали.
+ * Конечное состояние берётся из самой клетки: у прошедших своя прозрачность.
+ */
+export function waveIn(grid: Element | null | undefined, direction: 1 | -1) {
+  if (!grid || calm()) return;
+  for (const row of grid.querySelectorAll("tbody tr")) {
+    const cells = [...row.querySelectorAll<HTMLElement>("td.cell")];
+    cells.forEach((cell, index) => {
+      const step = direction > 0 ? index : cells.length - 1 - index;
+      cell.animate([{ opacity: 0, scale: "0.8", offset: 0 }], {
+        duration: 320,
+        delay: step * 32 + (row as HTMLTableRowElement).sectionRowIndex * 10,
+        easing: EASE,
+        fill: "backwards",
+      });
+    });
+  }
 }

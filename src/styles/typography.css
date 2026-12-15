@@ -1,55 +1,52 @@
 /* Типографика: роли из дизайн-кода. */
 
 /* --- типографика: роли из дизайн-кода --- */
-/* Крупные заголовки — вес 500 и свечение поверх неба (в светлой теме его нет). */
+/* Крупные заголовки — Onest 500 с плотной разрядкой. */
 .type-display {
-  font-size: 40px;
-  line-height: 44px;
+  font-size: 44px;
+  line-height: 1;
   font-weight: 500;
-  letter-spacing: -0.03em;
-  text-shadow: var(--text-glow);
+  letter-spacing: -0.04em;
 }
 .type-title-1,
 h1 {
   font-size: 32px;
   line-height: 36px;
   font-weight: 500;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   margin: 0 0 8px;
-  text-shadow: var(--text-glow);
 }
 .type-title-2 {
   font-size: 28px;
-  line-height: 34px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  line-height: 32px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
 }
 .type-title-3 {
   font-size: 20px;
-  line-height: 26px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
 }
 .type-headline,
 h2 {
-  font-size: 18px;
+  font-size: 20px;
   line-height: 24px;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   margin: 0 0 12px;
 }
 h3 {
   font-size: 15px;
-  line-height: 22px;
-  font-weight: 600;
+  line-height: 20px;
+  font-weight: 500;
   margin: 0 0 8px;
 }
 .type-lead,
 .lead {
-  font-size: 17px;
-  line-height: 26px;
-  font-weight: 500;
-  letter-spacing: -0.005em;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
   color: var(--muted);
 }
 .type-body {
@@ -63,18 +60,15 @@ h3 {
 .type-meta,
 .small {
   font-size: 13px;
-  line-height: 18px;
+  line-height: 20px;
 }
 .type-caption {
   font-size: 12px;
   line-height: 16px;
-  font-weight: 500;
 }
 .eyebrow {
   font-size: 13px;
-  line-height: 18px;
-  font-weight: 500;
-  letter-spacing: -0.005em;
+  line-height: 20px;
   color: var(--muted);
 }
 p {
@@ -83,58 +77,43 @@ p {
 .muted {
   color: var(--muted);
 }
-/* Акцентное слово рукописным шрифтом — одно на заголовок, как у qairuhub.
-   Сам Caveat включает класс deco-fonts после load (DecoFonts.tsx), и он не
-   стоит на пути первой отрисовки. До того — «Caveat Fallback»: его next/font
-   подгоняет под метрики Caveat, поэтому подмена почти не сдвигает строку
-   (CLS 0,021 → 0,004 против системного рукописного). Невидимая копия
-   .script-sizer остаётся в запасном шрифте и держит перенос заголовка
-   (Hero.tsx). */
-.script-word,
-.script-sizer {
-  font-family: "Caveat Fallback", cursive;
-  font-style: normal;
-  font-weight: 600;
-  font-size: 1.18em;
-  line-height: 0.9;
-  letter-spacing: -0.01em;
-  margin-right: 0.04em;
-}
-/* Сжатый капс (Oswald 600 — кириллическая пара Anton) — только крупно. */
-.display-caps {
-  font-family: "Oswald Fallback", Impact, sans-serif;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: -0.005em;
-  line-height: 0.92;
-}
-html.deco-fonts .script-word {
-  font-family: var(--font-script), cursive;
-}
-html.deco-fonts .display-caps {
-  font-family: var(--font-display), Impact, sans-serif;
-}
-
-/* Цифры в колонках не должны прыгать по ширине. Моноширинного шрифта
-   в интерфейсе нет — есть табличные цифры Inter. */
+/* Время и числа — моноширинные, как в расписании: JetBrains Mono. Только
+   там, где цифры — сами данные (время пары, окно, счётчик), не в тексте. */
 .mono,
-.tnum {
+.tnum,
+.period-n,
+.period-start,
+.period-end,
+.best-time,
+.agenda-time,
+.agenda-count,
+.weeknav > .small,
+.seg button,
+.count-badge {
   font-variant-numeric: tabular-nums;
+}
+.mono,
+.period-start,
+.period-end,
+.best-time,
+.agenda-time,
+.agenda-count {
+  font-family: var(--mono);
 }
 
 @media (min-width: 640px) {
   .type-display {
-    font-size: 56px;
-    line-height: 60px;
+    font-size: 72px;
   }
   .type-title-1,
   h1 {
-    font-size: 40px;
-    line-height: 44px;
+    font-size: 56px;
+    line-height: 56px;
+    letter-spacing: -0.04em;
   }
   .type-lead,
   .lead {
-    font-size: 19px;
+    font-size: 18px;
     line-height: 28px;
   }
 }
@@ -156,7 +135,7 @@ html.deco-fonts .display-caps {
   flex: 1 1 420px;
 }
 .page-head h1 {
-  margin: 2px 0 0;
+  margin: 4px 0 0;
 }
 .page-head .lead {
   margin: 8px 0 0;
@@ -165,12 +144,13 @@ html.deco-fonts .display-caps {
 /* Телефон, увеличение 150–200%, низкое окно: заголовок не съедает первый экран. */
 @media (max-width: 899px), (max-height: 560px) {
   .page-head {
-    margin-bottom: 14px;
+    margin-bottom: 16px;
     gap: 8px 12px;
   }
   .page-head h1 {
-    font-size: clamp(24px, 6vw, 30px);
-    line-height: 1.15;
+    font-size: clamp(28px, 8vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
   }
   .page-head .lead {
     font-size: 15px;
@@ -183,11 +163,11 @@ html.deco-fonts .display-caps {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 2px;
-  margin: 10px 0 0 -14px;
+  gap: 0 4px;
+  margin: 8px 0 0 -16px;
 }
 .page-head-links > .small {
-  padding: 0 14px;
+  padding: 0 16px;
 }
 /* На телефоне три пункта не влезают в строку: дата — отдельной строкой,
    переходы — рядом под ней, а не лесенкой. */

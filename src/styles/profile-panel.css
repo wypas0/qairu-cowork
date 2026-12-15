@@ -10,7 +10,7 @@
 .profile-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(10, 22, 40, 0.4);
+  background: var(--scrim);
   z-index: 60;
   display: flex;
   align-items: flex-end;
@@ -41,8 +41,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
 /* Содержимое панели столбиком: блок «аккаунт» прижат к низу шторки. */
@@ -63,10 +63,10 @@
   flex: none;
   display: grid;
   place-items: center;
-  border-radius: var(--r-full);
-  background: var(--accent);
-  color: var(--accent-text);
-  font-weight: 600;
+  border-radius: var(--r-md);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 500;
   font-size: 15px;
 }
 .pp-who {
@@ -77,7 +77,7 @@
 }
 .pp-who b {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
 }
 .pp-who b,
 .pp-who span {
@@ -90,7 +90,7 @@
   height: 32px;
   flex: none;
   border: 0;
-  border-radius: var(--r-full);
+  border-radius: var(--r-md);
   background: transparent;
   color: var(--muted);
   font-size: 20px;
@@ -108,7 +108,7 @@
 }
 .pp-title {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   margin: 0 0 8px;
   font-size: 13px;
   line-height: 18px;
@@ -130,7 +130,7 @@
 .pp-group {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex: 1;
   min-width: 0;
   padding: 8px;
@@ -143,11 +143,11 @@
   flex: none;
   display: grid;
   place-items: center;
-  border-radius: var(--r-full);
-  background: var(--accent);
-  color: var(--accent-text);
+  border-radius: var(--r-sm);
+  background: var(--seg-fill);
+  color: var(--muted);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
 }
 .pp-group-title {
   overflow: hidden;
@@ -163,7 +163,7 @@
   display: grid;
   place-items: center;
   border: 0;
-  border-radius: var(--r-full);
+  border-radius: var(--r-md);
   background: transparent;
   color: var(--muted);
   cursor: pointer;
@@ -210,11 +210,11 @@
 .pp-me {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   flex: 1;
   min-width: 0;
-  margin: -6px 0 -6px -8px;
-  padding: 6px 8px;
+  margin: -8px 0 -8px -8px;
+  padding: 8px 8px;
   border: 0;
   border-radius: var(--r-lg);
   background: transparent;
@@ -236,19 +236,20 @@ img.pp-avatar {
 .pp-avatar-lg {
   width: 88px;
   height: 88px;
+  border-radius: var(--r-lg);
   font-size: 32px;
 }
 .pp-photo {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   text-align: center;
 }
 .pp-photo-name {
   font-size: 17px;
   line-height: 22px;
-  font-weight: 600;
+  font-weight: 500;
   margin-top: 4px;
 }
 .pp-photo-actions {
@@ -256,7 +257,7 @@ img.pp-avatar {
   gap: 8px;
   flex-wrap: wrap;
   justify-content: center;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 .pp-menu {
   display: flex;
@@ -271,7 +272,7 @@ img.pp-avatar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
   padding: 11px 8px;
   border: 0;
@@ -293,7 +294,7 @@ img.pp-avatar {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 8px 6px 36px;
+  padding: 8px 8px 8px 36px;
   border-radius: var(--r-lg);
   color: var(--text);
   text-decoration: none;

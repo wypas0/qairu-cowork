@@ -1,12 +1,10 @@
 /* Карточки, сетка блоков, подвал редактора, первый экран, шаблоны. */
 
 /* --- блоки ---
-   `.card` — «стекло» qairuhub: в тёмной теме 6% белого поверх неба, в
-   светлой — белая панель; обводка, без тени. Две роли: рамка вокруг
-   списка строк и карточка одного объекта. */
+   `.card` — тихая заливка на листе: ни рамки, ни тени. Карта недели
+   (.heatmap) лежит прямо на листе — она и есть содержимое. */
 .card {
   background: var(--card);
-  border: 1px solid var(--card-line);
   border-radius: var(--r-xl);
   padding: 20px;
   margin-bottom: 20px;
@@ -14,6 +12,27 @@
 @media (min-width: 640px) {
   .card {
     padding: 24px;
+  }
+}
+/* Страница из одной карточки (вход, имя, «не найдено»): листом служит она
+   сама, а не коробка посреди пустого листа. */
+main.wrap:has(> .solo) {
+  background: none;
+}
+.card.solo {
+  max-width: 520px;
+  margin: clamp(0px, 8vh, 96px) auto 0;
+  border-radius: var(--r-3xl);
+  background: var(--sheet);
+}
+.solo h1 {
+  font-size: 32px;
+  line-height: 36px;
+  letter-spacing: -0.03em;
+}
+@media (min-width: 640px) {
+  .card.solo {
+    padding: 40px;
   }
 }
 .grid-2 {
@@ -136,9 +155,9 @@
 .choose-row {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   width: 100%;
-  padding: 16px 18px;
+  padding: 16px 20px;
   border: 0;
   background: transparent;
   color: var(--text);
@@ -184,7 +203,7 @@
   }
   .choose-card .choose-row {
     height: 100%;
-    padding: 20px 22px;
+    padding: 20px 24px;
   }
 }
 
@@ -294,7 +313,7 @@
   line-height: 22px;
 }
 .empty p {
-  margin: 6px auto 0;
+  margin: 8px auto 0;
   max-width: 40ch;
   font-size: 14px;
   line-height: 20px;
@@ -330,7 +349,7 @@
   max-width: min(320px, calc(100vw - 32px));
   display: grid;
   gap: 2px;
-  padding: 6px;
+  padding: 8px;
   background: var(--popover);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-float);
@@ -350,7 +369,7 @@
   gap: 12px;
   width: 100%;
   min-height: 44px;
-  padding: 10px 12px;
+  padding: 12px 12px;
   border: 0;
   border-radius: var(--r-md);
   background: transparent;
@@ -383,7 +402,7 @@
 .menu-title,
 .menu-note {
   margin: 0;
-  padding: 6px 12px 4px;
+  padding: 8px 12px 4px;
 }
 .menu-note {
   max-width: 34ch;
@@ -446,14 +465,14 @@
    Свёрнута, пока её не откроют, и не спорит с содержимым: мелкий серый
    текст без рамки и заливки. Раскрытая — короткий нумерованный список. */
 .howto {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   max-width: 76ch;
 }
 .howto-head {
   list-style: none;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 28px;
   padding: 2px 8px;
   margin-left: -8px;
@@ -490,8 +509,8 @@
 .howto-steps {
   display: grid;
   gap: 4px;
-  margin: 6px 0 0;
-  padding: 0 0 0 22px;
+  margin: 8px 0 0;
+  padding: 0 0 0 24px;
   list-style: decimal;
   color: var(--muted);
   font-size: 13px;

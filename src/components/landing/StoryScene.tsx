@@ -41,8 +41,8 @@ export function StoryScene({ lang }: { lang: string }) {
           <ol className="story-list">
             {([1, 2, 3] as const).map((n) => (
               <li className="story-step" key={n} style={{ "--n": n - 1 } as React.CSSProperties}>
-                <span className="step-n display-caps" aria-hidden="true">
-                  0{n}
+                <span className="step-n" aria-hidden="true">
+                  {n}
                 </span>
                 <div>
                   <h3>{t(`w_step${n}_t`)}</h3>

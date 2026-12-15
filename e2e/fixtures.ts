@@ -54,3 +54,15 @@ export function running(page: Page): Promise<string[]> {
       }),
   );
 }
+
+/** Кадры общего входа страницы: заголовок из-под маски и каскад (motion.css). */
+const ENTRANCE = /^(page-in|head-in) @ /;
+
+/**
+ * При загрузке играет только общий вход страницы, он короче полутора секунд,
+ * и после него не движется ничего.
+ */
+export async function expectCalmAfterEntrance(page: Page) {
+  expect((await running(page)).filter((entry) => !ENTRANCE.test(entry))).toEqual([]);
+  await expect.poll(() => running(page), { timeout: 1500 }).toEqual([]);
+}

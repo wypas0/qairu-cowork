@@ -1,18 +1,75 @@
-/* Движение интерфейса: открыть, закрыть, переключить, навести.
+/* Движение интерфейса: войти, открыть, закрыть, переключить, навести.
 
-   Правило дизайн-кода — движение только в ответ на действие человека: при
-   загрузке страницы ничего не въезжает. Анимируется то, что человек открыл,
-   закрыл, переключил или навёл мышью. Приёмы — по образцам refero.design:
-   окно вырастает из 96% со сдвигом снизу, меню — из 96% от своей кнопки,
-   подложка выбранной вкладки скользит к новой, подсветка строки
-   «наливается» из центра, аккордеон раскрывается по высоте.
+   Правило (с декабря 2026): страница входит один раз — заголовок поднимается
+   из-под маски, за ним каскадом содержимое (page-in, head-in), всё вместе
+   короче секунды. Ответил на встречу, сохранил настройки — сервер возвращает ту
+   же страницу, и вход не повторяется: адрес уже отмечен data-entered
+   (NavProgress). Дальше движется только то, что человек открыл, закрыл,
+   переключил, навёл или прокрутил; само по себе не движется ничего.
 
    Уход быстрее появления (--dur-exit) и с ускорением (--ease-in): слой не
    задерживает человека. Код — в src/components/motion.ts: useExit держит
    уходящий слой (data-leaving), useThumb меряет подложку, slideIn
-   сдвигает новое содержимое. При prefers-reduced-motion всё это выключает
-   feedback.css, а motion.ts убирает слои сразу. Только opacity, transform
-   и clip-path — макет во время движения не пересчитывается. */
+   сдвигает новое содержимое, waveIn зажигает клетки. При
+   prefers-reduced-motion всё это выключает feedback.css, а motion.ts
+   убирает слои сразу. Только opacity, transform и clip-path — макет во
+   время движения не пересчитывается. */
+
+/* --- вход страницы ---
+   Сдвиг и обрезка идут одной кривой, поэтому край маски стоит на месте, а
+   строка поднимается из-под него. Запас по бокам и снизу — хвосты букв. */
+@keyframes head-in {
+  from {
+    translate: 0 100%;
+    clip-path: inset(-10% -5% 100% -5%);
+  }
+  to {
+    translate: 0 0;
+    clip-path: inset(-10% -5% -20% -5%);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+html:not([data-entered]) main.wrap:not(.landing) h1 {
+  animation: head-in var(--dur-enter) var(--ease) backwards;
+}
+html:not([data-entered]) main.wrap:not(.landing) > :not(.page-head, h1),
+html:not([data-entered]) .page-head > :not(:first-child),
+html:not([data-entered]) .page-head > :first-child > :not(h1) {
+  animation: page-in var(--dur-enter) var(--ease) calc(60ms + var(--i, 0) * 45ms) backwards;
+}
+main.wrap > :nth-child(2) {
+  --i: 1;
+}
+main.wrap > :nth-child(3) {
+  --i: 2;
+}
+main.wrap > :nth-child(4) {
+  --i: 3;
+}
+main.wrap > :nth-child(n + 5) {
+  --i: 4;
+}
+/* Новое значение на том же месте перелистывается: строка поднимается из-под
+   маски. Класс ставит код и только после действия человека. */
+.roll {
+  display: block;
+  animation: head-in var(--dur-slow) var(--ease) backwards;
+}
+
+/* --- наведение на список: строка под курсором остаётся, соседние гаснут --- */
+@media (hover: hover) {
+  .dimlist > * {
+    transition: opacity var(--dur-base) var(--ease);
+  }
+  .dimlist:has(> :hover) > :not(:hover, :focus-within) {
+    opacity: 0.5;
+  }
+}
 
 /* --- ключевые кадры ---
    Отдельные свойства scale и translate складываются с transform, которым
@@ -115,11 +172,11 @@
   }
 }
 
-/* Смена темы: вся страница перетекает в новую (ThemeSwitch, View Transitions). */
+/* Смена темы: новая раскрывается кругом от нажатой кнопки (ThemeSwitch). */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: var(--dur-slow);
-  animation-timing-function: var(--ease);
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* --- подложка выбранного сегмента скользит к новому ---
@@ -234,17 +291,17 @@
   scale: 0.97;
 }
 
-/* Знак группы и кружок человека откликаются на наведение — с лёгким перелётом. */
+/* Клетка группы под курсором загорается. */
 .sidebar-mark,
 .pp-group-mark {
-  transition: scale var(--dur-base) var(--ease-spring);
+  transition:
+    background-color var(--dur-base) var(--ease),
+    color var(--dur-base) var(--ease);
 }
 .sidebar-link:hover .sidebar-mark,
 .pp-groups li:hover .pp-group-mark {
-  scale: 1.08;
-}
-.who-avatar:not(.off):hover .who-avatar-mark {
-  scale: 1.06;
+  background: var(--signal);
+  color: var(--signal-text);
 }
 .who-avatar:not(.off):active .who-avatar-mark {
   scale: 0.94;

@@ -15,8 +15,8 @@ export function ErrorCard({ text, digest, retry }: { text: ErrorText; digest?: s
     <>
       <BrandBar />
       <main className="wrap">
-        <div className="card" style={{ maxWidth: 520, margin: "32px auto" }}>
-          <h1 style={{ fontSize: 22 }}>{text.title}</h1>
+        <div className="card solo">
+          <h1>{text.title}</h1>
           <p className="muted">{text.lead}</p>
           {digest ? (
             <p className="small muted">

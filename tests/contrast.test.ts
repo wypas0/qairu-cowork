@@ -2,9 +2,8 @@
  * Контраст токенов темы по WCAG AA — прямо из src/styles/tokens.css.
  *
  * Текст — не ниже 4,5:1, обводки и значимые элементы — не ниже 3:1.
- * Полупрозрачные токены (стекло карточки, обводки) накладываются на фон
- * страницы; в тёмной теме фон — небо, поэтому проверяем и самое светлое его
- * место — свечение горизонта у подвала.
+ * Полупрозрачные токены (обводки, мягкие заливки) накладываются на то, что
+ * под ними: карточка лежит на листе, лист и подложка — непрозрачные.
  */
 
 import { readFileSync } from "node:fs";
@@ -60,18 +59,28 @@ function ratio(a: Rgba, b: Rgba): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-/** [цвет, фон, минимум]: фон «card» — стекло поверх страницы. */
+/** [цвет, фон, минимум]: «bg» — подложка, «sheet» — лист, остальное лежит на листе. */
 const PAIRS: [string, string, number][] = [
   ["text", "bg", 4.5],
   ["muted", "bg", 4.5],
+  ["text", "sheet", 4.5],
+  ["muted", "sheet", 4.5],
   ["text", "card", 4.5],
   ["muted", "card", 4.5],
+  ["muted", "surface-2", 4.5],
   ["ink-text", "ink", 4.5],
+  ["cta-text", "cta", 4.5],
+  ["cta-sweep-text", "cta-sweep", 4.5],
+  ["signal-text", "signal", 4.5],
   ["accent", "bg", 4.5],
+  ["accent", "sheet", 4.5],
   ["accent", "card", 4.5],
+  ["accent", "accent-soft", 4.5],
   ["accent-text", "accent", 4.5],
   ["meeting-text", "meeting", 4.5],
+  ["danger", "sheet", 4.5],
   ["danger", "card", 4.5],
+  ["success", "card", 4.5],
   ["slot-busy-text", "slot-busy", 4.5],
   ["field-line", "card", 3],
   ["btn-line", "card", 3],
@@ -80,28 +89,23 @@ const PAIRS: [string, string, number][] = [
   ["slot-busy", "card", 3],
 ];
 
-function check(theme: Record<string, string>, pages: Rgba[]): string[] {
+function check(theme: Record<string, string>): string[] {
   const failures: string[] = [];
   for (const [fg, bg, min] of PAIRS) {
-    for (const page of pages) {
-      const base = over(parse(theme.bg), page);
-      const back = bg === "bg" ? base : over(parse(theme[bg]), base);
-      const value = ratio(over(parse(theme[fg]), back), back);
-      if (value < min) failures.push(`--${fg} на --${bg}: ${value.toFixed(2)} < ${min}`);
-    }
+    const back = over(parse(theme[bg]), parse(theme.sheet));
+    const value = ratio(over(parse(theme[fg]), back), back);
+    if (value < min) failures.push(`--${fg} на --${bg}: ${value.toFixed(2)} < ${min}`);
   }
   return failures;
 }
 
 describe("контраст темы (WCAG AA)", () => {
   it("светлая тема", () => {
-    expect(check(LIGHT, [[255, 255, 255, 1]])).toEqual([]);
+    expect(check(LIGHT)).toEqual([]);
   });
 
-  it("тёмная тема — и над тёмным небом, и над свечением горизонта", () => {
-    // #0F163A под 38% #2656CE — самое светлое место неба (tokens.css, --sky).
-    const horizon = over([38, 86, 206, 0.38], [15, 22, 58, 1]);
-    expect(check(DARK, [parse(DARK.bg), horizon])).toEqual([]);
+  it("тёмная тема", () => {
+    expect(check(DARK)).toEqual([]);
   });
 
   it("тёмная тема по системной настройке и выбранная вручную — одни и те же токены", () => {

@@ -108,7 +108,7 @@ export function DatedQuickForm({
               <input id="label" name="label" type="text" maxLength={60} placeholder={labels.labelPh} />
             </div>
           </div>
-          <p className="small muted" style={{ marginTop: -6 }}>
+          <p className="small muted" style={{ marginTop: -4 }}>
             {labels.toHint}
           </p>
         </div>

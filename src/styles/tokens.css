@@ -3,64 +3,73 @@
 /* Палитра задана токенами на :root; тёмная тема переопределяет только их,
    поэтому ни одному компоненту не нужен вариант `dark:`.
 
-   Язык — дизайн-система qairuhub.com (site-clone/reverse/DESIGN.md):
-   - тёмная тема — «ночное небо»: #03040C, градиент космоса и свечение
-     горизонта; поверхности — «стекло» из шкалы белого, линия 16–18%;
-   - светлая тема — белые панели qairuhub: ink #1B1B1B на #F5F5F5;
-   - главное действие — белая кнопка (ink в светлой теме), вторичное —
-     обводка; синий — только данные и статусы, не кнопки;
-   - радиусы по ролям: поля 4, сегменты 6, кнопки 8, панель вкладок 10,
-     карточки 12, витрина 20, пилюли 9999; теней у карточек нет.
-   Отступления ради доступности: цели нажатия 44px на тач-экранах (у
-   qairuhub 38), обводка полей и кнопок 50% вместо 30% (иначе ниже 3:1). */
+   Язык — «клетка загорается» (docs/redesign-2026-12/concept.html):
+   - страница — лист (--sheet) на подложке (--bg); карточки на листе — тихая
+     заливка без рамок, тень только у всплывающих слоёв;
+   - лайм (--signal) — найденное окно и главное действие, больше нигде;
+     синий — только данные и статусы, розовый — встречи;
+   - форма знаков — клетка: скруглённый квадрат, а не круг;
+   - время и числа — моноширинные (--mono), как в расписании.
+   Обводка полей 50% — ради доступности: иначе ниже 3:1. */
 
 :root {
   /* --- холст и поверхности --- */
-  --bg: #f5f5f5;
-  --surface: #ffffff; /* непрозрачная поверхность: шапка, липкие строки */
+  --bg: #dfe5e9; /* подложка: под листом, сайдбар и шапка */
+  --sheet: #ffffff; /* лист: содержимое страницы */
+  --surface: #ffffff; /* непрозрачная поверхность: выбранная строка, ручка */
   --popover: #ffffff; /* всплывающие слои: шторка, окно, подсказка */
-  --surface-2: #ececec; /* secondary: тихая заливка контрола */
-  --border: #e2e2e2;
-  --hairline: #cfcfcf; /* обводка на hover, разделители посильнее */
-  --text: #1b1b1b;
-  --muted: #5e6066;
-  --hover: rgba(27, 27, 27, 0.05); /* заливка строки под курсором */
+  --surface-2: #e4e9ec; /* secondary: тихая заливка контрола */
+  --border: rgba(19, 22, 25, 0.12);
+  --hairline: rgba(19, 22, 25, 0.26); /* обводка на hover, разделители посильнее */
+  --text: #131619;
+  --muted: #525a62;
+  --hover: rgba(19, 22, 25, 0.06); /* заливка строки под курсором */
 
-  /* Карточка — «стекло»: в светлой теме белая панель, в тёмной — 6% белого. */
-  --card: #ffffff;
-  --card-line: rgba(0, 0, 0, 0.09);
-  --card-hover: #fbfbfb;
-  --seg-fill: rgba(27, 27, 27, 0.06); /* панель вкладок, пилюли выбора */
-  --sticky: #ffffff; /* липкая строка дней поверх карточки */
+  /* Карточка на листе — тихая заливка, без рамки. */
+  --card: #f1f4f6;
+  --card-line: rgba(19, 22, 25, 0.1);
+  --card-hover: #e9eef1;
+  --seg-fill: rgba(19, 22, 25, 0.07); /* панель вкладок, пилюли выбора */
+  --sticky: #ffffff; /* липкая строка дней: цвет листа под ней */
   --field: #ffffff;
-  --field-line: rgba(27, 27, 27, 0.52);
-  --field-line-focus: #1b1b1b;
-  --btn-line: rgba(27, 27, 27, 0.52);
+  --field-line: rgba(19, 22, 25, 0.52);
+  --field-line-focus: #131619;
+  --btn-line: rgba(19, 22, 25, 0.52);
 
   /* --- синий: данные и статусы (бейджи, «через 2 ч», ссылки) --- */
   --accent: #1c5fd0;
   --accent-deep: #164ba6;
-  --accent-soft: #e8f0ff;
+  --accent-soft: #e1ebfc;
   --accent-text: #ffffff;
-  --ring: #1b1b1b;
+  --ring: #131619;
 
-  /* --- инверсия: главное действие, выбранная вкладка --- */
-  --ink: #1b1b1b;
+  /* --- инверсия: выбранная вкладка, день, длительность --- */
+  --ink: #131619;
   --ink-text: #ffffff;
+
+  /* --- лайм: найденное окно и главное действие ---
+     --cta — заливка главной кнопки (в светлой теме чернила: лайм на белом
+     не виден), --cta-sweep — чем она заливается при наведении. */
+  --signal: #c8f560;
+  --signal-text: #131619;
+  --cta: #131619;
+  --cta-text: #ffffff;
+  --cta-sweep: #c8f560;
+  --cta-sweep-text: #131619;
 
   /* --- семантика --- */
   --success: #1e7f36;
   --warning: #a87200;
   --danger: #c8102e;
 
-  /* Встреча на карте — розовая «сфера» qairuhub: красный остаётся за ошибками. */
+  /* Встреча на карте — розовая: красный остаётся за ошибками. */
   --meeting: #b8237f;
   --meeting-text: #ffffff;
 
   /* Редактор «Моё расписание»: пустая клетка — тихая поверхность,
      занятая — залита синим (это отметка человека, а не украшение). */
-  --slot-free: #efefef;
-  --slot-free-border: #dcdcdc;
+  --slot-free: #edf1f3;
+  --slot-free-border: #d5dde2;
   --slot-busy: #1c5fd0;
   --slot-busy-text: #ffffff; /* подпись «занят» в крупной клетке дневного вида */
   /* Штриховка «тут занят ты» поверх общей карты. */
@@ -88,29 +97,21 @@
   --heat-5: #0b2059;
   --heat-edge: rgba(10, 22, 40, 0.22);
 
-  /* --- радиусы по ролям qairuhub --- */
+  /* --- радиусы: внутренний = внешний − отступ --- */
   --r-sm: 6px; /* сегмент внутри панели, клетка карты */
-  --r-md: 8px; /* кнопка */
-  --r-input: 4px; /* поле ввода */
-  --r-lg: 10px; /* панель вкладок, строка списка */
-  --r-xl: 12px; /* карточка, рамка списка */
-  --r-2xl: 12px; /* одиночная панель объекта */
-  --r-3xl: 20px; /* витрина, диалог */
-  --r-full: 9999px; /* пилюли выбора, бейджи, аватары */
+  --r-md: 8px; /* клетка, сегмент, строка */
+  --r-input: 10px; /* поле ввода */
+  --r-btn: 10px; /* кнопка */
+  --r-lg: 12px; /* панель вкладок, меню */
+  --r-xl: 16px; /* карточка, рамка списка */
+  --r-2xl: 16px; /* одиночная панель объекта */
+  --r-3xl: 24px; /* лист, витрина, диалог */
+  --r-full: 9999px; /* только переключатель, полоса и точка */
 
+  /* Затемнение под окном и шторкой — одно на обе темы. */
+  --scrim: rgba(8, 9, 10, 0.5);
   /* Тень бывает только у всплывающего слоя. У карточек её нет. */
   --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.06);
-  /* Свечение текста поверх неба — только в тёмной теме. */
-  --text-glow: none;
-
-  /* Сцена «ночное небо»: фон всей тёмной темы. Витрина лендинга рисует
-     то же небо картинкой (pages.css). */
-  --sky:
-    radial-gradient(90% 60% at 50% 120%, rgba(38, 86, 206, 0.38) 0%, rgba(17, 36, 93, 0.3) 40%, transparent 72%),
-    radial-gradient(55% 45% at 8% 0%, rgba(17, 36, 93, 0.5), transparent 70%),
-    linear-gradient(180deg, #05051d 0%, #0a0f2a 55%, #0f163a 100%);
-  /* Светлая тема — лишь намёк на дневное небо вверху страницы. */
-  --page-backdrop: linear-gradient(180deg, #e9eef6 0, #f5f5f5 360px);
 
   /* Безопасные зоны. В браузере их даёт env(), внутри Telegram —
      TelegramChrome из значений мини-аппа: env() там всегда ноль. */
@@ -119,35 +120,40 @@
   --safe-left: env(safe-area-inset-left, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
 
-  /* --- движение (motion.css): только отклик на действие --- */
-  --ease: cubic-bezier(0.22, 1, 0.36, 1); /* ease-air qairuhub: появление и отклик */
+  /* --- движение (motion.css) --- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1); /* появление и отклик */
   --ease-in: cubic-bezier(0.4, 0, 1, 1); /* уход: слой ускоряется прочь */
-  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1); /* мелкий щелчок с перелётом: переключатель, знак */
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1); /* щелчок с перелётом: только ручка переключателя */
   --dur-fast: 140ms; /* наведение, нажатие */
   --dur-base: 220ms; /* меню, подсказка, аккордеон */
   --dur-slow: 320ms; /* окно, шторка, подложка вкладки */
+  --dur-enter: 560ms; /* вход страницы: заголовок из-под маски, за ним каскад */
+  --dur-wave: 420ms; /* клетка перекрашивается в волне пересчёта */
+  --dur-trail: 900ms; /* след под курсором гаснет */
   --dur-exit: 180ms; /* уход любого слоя: быстрее появления; EXIT_MS в motion.ts */
-  --sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sans: var(--font-onest), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: var(--font-mono), ui-monospace, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #03040c;
-    --surface: #0b0e20;
-    --popover: #0f1330;
-    --surface-2: rgba(255, 255, 255, 0.1);
-    --border: rgba(255, 255, 255, 0.14);
-    --hairline: rgba(255, 255, 255, 0.3);
-    --text: #ffffff;
-    --muted: rgba(255, 255, 255, 0.72);
-    --hover: rgba(255, 255, 255, 0.08);
+    --bg: #08090a;
+    --sheet: #121416;
+    --surface: #121416;
+    --popover: #1d2124;
+    --surface-2: #24282c;
+    --border: rgba(255, 255, 255, 0.12);
+    --hairline: rgba(255, 255, 255, 0.28);
+    --text: #f1f3f4;
+    --muted: #a2a9b0;
+    --hover: rgba(255, 255, 255, 0.07);
 
-    --card: rgba(255, 255, 255, 0.06);
-    --card-line: rgba(255, 255, 255, 0.16);
-    --card-hover: rgba(255, 255, 255, 0.09);
-    --seg-fill: rgba(255, 255, 255, 0.1);
-    --sticky: #161a33;
-    --field: rgba(255, 255, 255, 0.06);
+    --card: #1a1d20;
+    --card-line: rgba(255, 255, 255, 0.1);
+    --card-hover: #202428;
+    --seg-fill: rgba(255, 255, 255, 0.08);
+    --sticky: #121416;
+    --field: #121416;
     --field-line: rgba(255, 255, 255, 0.5);
     --field-line-focus: rgba(255, 255, 255, 0.85);
     --btn-line: rgba(255, 255, 255, 0.5);
@@ -155,11 +161,15 @@
     --accent: #6fa8ff;
     --accent-deep: #93beff;
     --accent-soft: rgba(111, 168, 255, 0.16);
-    --accent-text: #03040c;
+    --accent-text: #08090a;
     --ring: rgba(255, 255, 255, 0.85);
 
-    --ink: #ffffff;
-    --ink-text: #1b1b1b;
+    --ink: #f1f3f4;
+    --ink-text: #131619;
+    --cta: #c8f560;
+    --cta-text: #131619;
+    --cta-sweep: #ffffff;
+    --cta-sweep-text: #131619;
 
     --success: #5bd27a;
     --warning: #ffc63d;
@@ -168,10 +178,10 @@
     --meeting: #ff78d2;
     --meeting-text: #1b1b1b;
 
-    --slot-free: rgba(255, 255, 255, 0.06);
-    --slot-free-border: rgba(255, 255, 255, 0.18);
+    --slot-free: #22262a;
+    --slot-free-border: rgba(255, 255, 255, 0.12);
     --slot-busy: #4c93ff;
-    --slot-busy-text: #03040c;
+    --slot-busy-text: #08090a;
     --mine-stripe: rgba(7, 14, 28, 0.42);
     --who-free: #45d6ff;
     --who-free-text: #03263a;
@@ -188,29 +198,28 @@
     --heat-edge: rgba(255, 255, 255, 0.2);
 
     --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.12);
-    --text-glow: 0 2px 24px rgba(6, 18, 58, 0.45), 0 0 2px rgba(6, 18, 58, 0.25);
-    --page-backdrop: var(--sky);
   }
 }
 
 /* Тёмная тема, выбранная вручную в панели профиля, — те же токены. */
 :root[data-theme="dark"] {
-  --bg: #03040c;
-  --surface: #0b0e20;
-  --popover: #0f1330;
-  --surface-2: rgba(255, 255, 255, 0.1);
-  --border: rgba(255, 255, 255, 0.14);
-  --hairline: rgba(255, 255, 255, 0.3);
-  --text: #ffffff;
-  --muted: rgba(255, 255, 255, 0.72);
-  --hover: rgba(255, 255, 255, 0.08);
+  --bg: #08090a;
+  --sheet: #121416;
+  --surface: #121416;
+  --popover: #1d2124;
+  --surface-2: #24282c;
+  --border: rgba(255, 255, 255, 0.12);
+  --hairline: rgba(255, 255, 255, 0.28);
+  --text: #f1f3f4;
+  --muted: #a2a9b0;
+  --hover: rgba(255, 255, 255, 0.07);
 
-  --card: rgba(255, 255, 255, 0.06);
-  --card-line: rgba(255, 255, 255, 0.16);
-  --card-hover: rgba(255, 255, 255, 0.09);
-  --seg-fill: rgba(255, 255, 255, 0.1);
-  --sticky: #161a33;
-  --field: rgba(255, 255, 255, 0.06);
+  --card: #1a1d20;
+  --card-line: rgba(255, 255, 255, 0.1);
+  --card-hover: #202428;
+  --seg-fill: rgba(255, 255, 255, 0.08);
+  --sticky: #121416;
+  --field: #121416;
   --field-line: rgba(255, 255, 255, 0.5);
   --field-line-focus: rgba(255, 255, 255, 0.85);
   --btn-line: rgba(255, 255, 255, 0.5);
@@ -218,11 +227,15 @@
   --accent: #6fa8ff;
   --accent-deep: #93beff;
   --accent-soft: rgba(111, 168, 255, 0.16);
-  --accent-text: #03040c;
+  --accent-text: #08090a;
   --ring: rgba(255, 255, 255, 0.85);
 
-  --ink: #ffffff;
-  --ink-text: #1b1b1b;
+  --ink: #f1f3f4;
+  --ink-text: #131619;
+  --cta: #c8f560;
+  --cta-text: #131619;
+  --cta-sweep: #ffffff;
+  --cta-sweep-text: #131619;
 
   --success: #5bd27a;
   --warning: #ffc63d;
@@ -231,10 +244,10 @@
   --meeting: #ff78d2;
   --meeting-text: #1b1b1b;
 
-  --slot-free: rgba(255, 255, 255, 0.06);
-  --slot-free-border: rgba(255, 255, 255, 0.18);
+  --slot-free: #22262a;
+  --slot-free-border: rgba(255, 255, 255, 0.12);
   --slot-busy: #4c93ff;
-  --slot-busy-text: #03040c;
+  --slot-busy-text: #08090a;
   --mine-stripe: rgba(7, 14, 28, 0.42);
   --who-free: #45d6ff;
   --who-free-text: #03263a;
@@ -251,8 +264,6 @@
   --heat-edge: rgba(255, 255, 255, 0.2);
 
   --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.12);
-  --text-glow: 0 2px 24px rgba(6, 18, 58, 0.45), 0 0 2px rgba(6, 18, 58, 0.25);
-  --page-backdrop: var(--sky);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -275,24 +286,17 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  /* 500, а не 400: у qairuhub текст должен читаться поверх неба. */
-  font: 500 15px/22px var(--sans);
+  font: 400 15px/22px var(--sans);
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
 }
-/* Небо — слоем под всей страницей: сверху космос, внизу, у подвала, —
-   свечение горизонта. background-attachment: fixed на телефонах дёргается. */
-body::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--page-backdrop);
-  pointer-events: none;
+b,
+strong {
+  font-weight: 500;
 }
 
-/* Ссылка в тексте — цветом текста с подчёркиванием: синий у qairuhub не
-   для действий. Ссылки-кнопки и строки списков задают цвет сами. */
+/* Ссылка в тексте — цветом текста с подчёркиванием: синий не для
+   действий. Ссылки-кнопки и строки списков задают цвет сами. */
 a {
   color: inherit;
   text-decoration-color: var(--hairline);
@@ -302,7 +306,7 @@ a:hover {
   text-decoration-color: currentColor;
 }
 
-/* Одно кольцо фокуса на весь сайт: белое в тёмной теме, ink в светлой. */
+/* Одно кольцо фокуса на весь сайт: светлое в тёмной теме, ink в светлой. */
 :focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;

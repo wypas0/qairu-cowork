@@ -51,10 +51,9 @@ export function TelegramMainButton({
         const paint = () =>
           button.setParams({
             text,
-            // Главное действие — как кнопка сайта: белая в тёмной теме, ink в
-            // светлой. Раньше — синий с белым: в тёмной теме 4,27:1, ниже AA.
-            color: themeColor("--ink") ?? undefined,
-            text_color: themeColor("--ink-text") ?? "#ffffff",
+            // Главное действие — как кнопка сайта: лайм в тёмной теме, чернила в светлой.
+            color: themeColor("--cta") ?? undefined,
+            text_color: themeColor("--cta-text") ?? "#ffffff",
             is_active: !disabled,
             is_visible: true,
           });

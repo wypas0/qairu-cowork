@@ -87,7 +87,7 @@ export default async function LandingPage({
           {groups.length === 0 ? (
             <p className="small">{t("w_week_you_no_groups")}</p>
           ) : (
-            <ul className="your-week-list">
+            <ul className="your-week-list dimlist">
               {groups.map((group) => {
                 const meetings = group.meetings ?? [];
                 const awaiting = meetings.filter((meeting) => meeting.awaiting).length;
@@ -127,7 +127,7 @@ export default async function LandingPage({
         <Topbar lang={lang} panel={panel} />
         {/* Мини-апп, открытый приглашением, ведёт в эту группу. */}
         <OpenLastGroup slug={null} />
-        <main className="wrap">
+        <main className="wrap landing">
           {showcase}
 
           <StartBlock lang={lang} joinError={joinError} />
@@ -216,7 +216,7 @@ export default async function LandingPage({
     >
       {/* Группы уже отсортированы по свежести — первая и есть последняя открытая. */}
       <OpenLastGroup slug={groups[0]?.slug ?? null} />
-      <main className="wrap">{showcase}</main>
+      <main className="wrap landing">{showcase}</main>
       <SiteFooter lang={lang} />
       <CreateGroupDialog
         action={createGroup}

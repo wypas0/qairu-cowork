@@ -2,9 +2,10 @@ import { joinByCodeAction } from "@/app/actions";
 import { IconBell, IconPhone, IconUser } from "@/components/icons";
 import { TelegramSignIn } from "@/components/TelegramSignIn";
 import { translator } from "@/i18n";
+import { Seen } from "./Seen";
 
 /**
- * Л6. Старт — только у гостя: вторая панель с небом. Слева «Создать группу»
+ * Л6. Старт — только у гостя: лаймовый лист, финал страницы. Слева «Создать группу»
  * (сначала вход через Telegram, потом окно по /#create), справа — вход в
  * группу по коду. Якоря #create и #join и ошибка кода (?join=…) — как раньше.
  * Вошедшему блок не нужен: группы и поле кода у него в сайдбаре.
@@ -12,14 +13,14 @@ import { translator } from "@/i18n";
 export function StartBlock({ lang, joinError }: { lang: string; joinError: string | null }) {
   const t = translator(lang);
   return (
-    <section className="start sky-panel" aria-labelledby="start-title">
-      <h2 id="start-title" className="start-title display-caps">
+    <section className="start" aria-labelledby="start-title">
+      <Seen as="h2" id="start-title" className="start-title">
         {t("w_l_start_title")
           .split("|")
           .map((line) => (
             <span key={line}>{line}</span>
           ))}
-      </h2>
+      </Seen>
       <div className="start-cols">
         <div className="start-col" id="create">
           <h3>{t("w_create")}</h3>

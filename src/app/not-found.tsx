@@ -14,8 +14,8 @@ export default function NotFound() {
     <>
       <BrandBar />
       <main className="wrap">
-        <div className="card" style={{ maxWidth: 520, margin: "32px auto" }}>
-          <h1 style={{ fontSize: 22 }}>{t("ru", "w_not_found")}</h1>
+        <div className="card solo">
+          <h1>{t("ru", "w_not_found")}</h1>
           <p className="muted">{t("ru", "w_not_found_lead")}</p>
           <Link className="btn btn-primary" href="/">
             {t("ru", "w_home")}

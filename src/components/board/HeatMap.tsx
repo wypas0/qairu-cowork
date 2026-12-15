@@ -6,7 +6,7 @@ import { fmtMinutes } from "@/core/intervals";
 import type { BoardPayload } from "@/lib/group";
 import { moveFocusByArrow } from "../gridKeys";
 import { IconChevronLeft, IconChevronRight, IconMeeting } from "../icons";
-import { slideIn, useThumb } from "../motion";
+import { slideIn, useThumb, waveIn } from "../motion";
 import { PauseTime, PeriodTime } from "../PeriodRow";
 import { type AgendaItem, agendaRuns } from "./agenda";
 import type { CellDetail, Hover } from "./CellDetails";
@@ -146,6 +146,7 @@ export function HeatMap({
       <td
         key={`${entry.date}-${cell.start}`}
         className={classes.filter(Boolean).join(" ")}
+        style={{ "--d": payload.days.indexOf(entry) + row - firstShown } as React.CSSProperties}
         onPointerDown={(event) => {
           if (event.pointerType !== "mouse" || event.button !== 0) return;
           select.start(entry.date, { row, start: cell.start, end: cell.end });
@@ -221,9 +222,9 @@ export function HeatMap({
   const stepDay = (delta: number) => goDay(dayIndex + delta);
 
   // ---------- движение ----------
-  // Другая неделя приходит с той стороны, куда листали, — карта, строки дня
-  // и подпись недели; другой день на телефоне — так же. Только после нажатия:
-  // при загрузке карта стоит на месте. Подложка выбранного дня скользит.
+  // Другая неделя приходит с той стороны, куда листали: клетки загораются
+  // волной, строки дня и подпись недели сдвигаются; другой день на телефоне —
+  // так же. Только после нажатия. Подложка выбранного дня скользит.
   const gridRef = useRef<HTMLDivElement>(null);
   const agendaRef = useRef<HTMLUListElement>(null);
   const daysRef = useRef<HTMLDivElement>(null);
@@ -233,9 +234,9 @@ export function HeatMap({
     const direction = Math.sign(payload.week - shownWeek.current);
     shownWeek.current = payload.week;
     if (direction === 0) return;
-    for (const node of [gridRef.current, agendaRef.current, weekLabelRef.current]) {
-      slideIn(node, direction > 0 ? 1 : -1);
-    }
+    const side = direction > 0 ? 1 : -1;
+    waveIn(gridRef.current, side);
+    for (const node of [agendaRef.current, weekLabelRef.current]) slideIn(node, side);
   }, [payload.week]);
   useThumb(daysRef, heatDay?.date);
   useLayoutEffect(() => {

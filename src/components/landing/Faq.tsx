@@ -1,4 +1,5 @@
 import { translator } from "@/i18n";
+import { Seen } from "./Seen";
 
 /**
  * Л5. Вопросы и ответы — аккордеон на <details> с общим движением раскрытия
@@ -19,14 +20,14 @@ export function Faq({ lang }: { lang: string }) {
       <h2 id="faq-title" className="section-title">
         {t("w_l_faq_title")}
       </h2>
-      <div className="faq">
+      <Seen className="faq">
         {([1, 2, 3, 4] as const).map((n) => (
           <details className="faq-item" key={n}>
             <summary>{t(`w_l_faq_${n}_q`)}</summary>
             <p className="muted">{t(`w_l_faq_${n}_a`)}</p>
           </details>
         ))}
-      </div>
+      </Seen>
     </section>
   );
 }
